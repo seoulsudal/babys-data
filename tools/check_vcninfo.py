@@ -170,17 +170,27 @@ def load_key(env, env_file=".env"):
     return value
 
 
-def make_call(key):
+RETRY_WAITS = (5, 15)  # 초. 처음 호출까지 모두 3번
+
+
+def make_call(key, sleep=time.sleep):
     # 포털이 주는 키는 이미 URL 인코딩된 형태일 수 있어 한 번 풀어서 다시 인코딩한다(이중 인코딩 방지)
     plain = urllib.parse.unquote(key)
 
     def call(op, **params):
         query = urllib.parse.urlencode({"serviceKey": plain, **params})
-        try:
-            with urllib.request.urlopen("%s/%s?%s" % (BASE_URL, op, query), timeout=40) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as e:  # 주소(키 포함)가 메시지에 섞이지 않게 종류와 상태코드만 남긴다
-            raise CheckError("호출 실패(%s): %s %s" % (op, type(e).__name__, getattr(e, "code", "")))
+        url = "%s/%s?%s" % (BASE_URL, op, query)
+        for wait in RETRY_WAITS + (None,):
+            try:
+                with urllib.request.urlopen(url, timeout=40) as r:
+                    return r.read().decode("utf-8", "replace")
+            except Exception as e:  # 주소(키 포함)가 메시지에 섞이지 않게 종류와 상태코드만 남긴다
+                code = getattr(e, "code", None)
+                if wait is None or (code is not None and code < 500):  # 4xx(키·승인 문제)는 다시 불러도 같다
+                    reason = getattr(e, "reason", None)
+                    detail = code or ("" if reason is None else type(reason).__name__)
+                    raise CheckError("호출 실패(%s): %s %s" % (op, type(e).__name__, detail))
+                sleep(wait)
 
     return call
 
@@ -227,7 +237,7 @@ def main(argv=None, env=None, call=None, sleep=time.sleep, today=None, env_file=
     key = None
     try:
         key = load_key(env, env_file)
-        new = fetch_all(call or make_call(key), sleep)
+        new = fetch_all(call or make_call(key, sleep), sleep)
         if args.update_baseline:
             save_baseline(args.baseline, new, today)
             print("기준을 갱신했다: %d종 (%s)" % (len(new), digest(new)))
