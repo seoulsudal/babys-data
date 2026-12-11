@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   stripHtml, extractUrl, pickLatLng, fillDistrict, dedupe, applyOverrides,
-  tourEventCandidate, tourPlaceCandidate, seoulEventItem, tourItem, slimItem, sameItems, guardCount, tourCategory,
+  tourEventCandidate, tourPlaceCandidate, seoulEventItem, tourItem, slimItem, sameItems, guardCount, tourCategory, dropListedElsewhere,
 } from "./outing-lib.mjs";
 
 const TODAY = "2026-10-18";
@@ -169,3 +169,15 @@ test("sameItems: 분류만 달라도 다른 목록이다(처음 분류가 생길
   assert.equal(sameItems(without, withCat), false);
 });
 
+
+test("dropListedElsewhere: 전용 메뉴(공원·도서관 등)에 있는 장소만 빼고, 행사와 다른 구의 같은 이름은 남긴다", () => {
+  const outing = [
+    { type: "place", title: "새싹 어린이공원", district: "마포구" },
+    { type: "place", title: "새싹어린이공원", district: "중구" },
+    { type: "event", title: "새싹 어린이공원", district: "마포구" },
+    { type: "place", title: "새싹 어린이공원 놀이한마당", district: "마포구" },
+    { type: "place", title: "꿈 도서관", district: "", address: "경기도 수원시 장안구 시험로 1" },
+  ];
+  const listed = [{ name: "새싹어린이공원", sigungu: "마포구" }, { name: "꿈도서관", district: "수원시" }];
+  assert.deepEqual(dropListedElsewhere(outing, listed), [outing[1], outing[2], outing[3]]);
+});

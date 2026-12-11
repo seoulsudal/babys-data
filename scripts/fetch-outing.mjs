@@ -20,7 +20,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   TOUR_PLACE_KEYWORDS, STRONG_KID_RE, stripHtml, extractUrl, fillDistrict, dedupe, applyOverrides,
-  tourEventCandidate, tourPlaceCandidate, tourEventReady, tourItem, seoulEventItem, slimItem, sameItems, guardCount,
+  tourEventCandidate, tourPlaceCandidate, tourEventReady, tourItem, seoulEventItem, slimItem, sameItems, guardCount, dropListedElsewhere,
 } from "./outing-lib.mjs";
 
 // 시험에서는 OUTING_ROOT 로 임시 폴더를 가리킨다(실제 docs/outing.json 을 건드리지 않게)
@@ -235,9 +235,15 @@ async function main() {
   }
 
   const overrides = await readJson(OVERRIDES_FILE, {});
-  const items = applyOverrides(dedupe(all).map(fillDistrict), overrides)
+  // 전용 메뉴에 있는 시설은 그쪽에서만 보인다. 파일이 아직 없으면 아무것도 빼지 않는다
+  const listed = [];
+  for (const name of ["toy-libraries", "places", "libraries", "parks"]) {
+    const file = await readJson(resolve(ROOT, `docs/${name}.json`), {});
+    listed.push(...(file.items || file.places || []));
+  }
+  const items = dropListedElsewhere(applyOverrides(dedupe(all).map(fillDistrict), overrides)
     .filter((i) => i.title && i.region)
-    .map(slimItem)
+    .map(slimItem), listed)
     .sort((a, b) => (a.type === b.type ? a.title.localeCompare(b.title, "ko") : a.type === "event" ? -1 : 1));
   const stat = (f) => items.filter(f).length;
   log(`\n총 ${items.length}건 (장소 ${stat((i) => i.type === "place")}, 행사 ${stat((i) => i.type === "event")}), TourAPI 호출 ${tourCalls}회`);

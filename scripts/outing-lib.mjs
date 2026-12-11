@@ -187,6 +187,22 @@ export function sameItems(a, b) {
 }
 
 /** 새 결과를 써도 되는가: 0건이면 안 되고, 지금 게시된 건수의 절반 미만이면 안 된다(수집이 일부만 된 경우). */
+/**
+ * 장난감도서관·키즈카페·동네 도서관·동네 공원 메뉴에 이미 있는 장소는 나들이에서 뺀다(이름과 시군구가 같을 때). 행사는 남긴다.
+ * [listed] 는 그 메뉴들의 { name, sigungu 또는 district }.
+ */
+export function dropListedElsewhere(items, listed) {
+  const norm = (s) => String(s || "").replace(/[\s·․.\-()]/g, "");
+  const areas = new Map();
+  for (const f of listed) {
+    const key = norm(f.name);
+    if (!areas.has(key)) areas.set(key, []);
+    areas.get(key).push(f.sigungu || f.district || "");
+  }
+  return items.filter((i) => i.type !== "place" || !(areas.get(norm(i.title)) || [])
+    .some((area) => area && (i.district ? i.district === area : String(i.address || "").includes(area))));
+}
+
 export function guardCount(existingCount, newCount) {
   return newCount > 0 && newCount * 2 >= existingCount;
 }
