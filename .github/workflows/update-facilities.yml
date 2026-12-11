@@ -1,0 +1,44 @@
+name: Update facility data
+
+on:
+  schedule:
+    # 매월 1일 한국 시간 21:10(UTC 12:10). 장난감도서관·동네 도서관·동네 공원
+    - cron: "10 12 1 * *"
+  workflow_dispatch:   # Actions 탭에서 손으로 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-facilities
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test collector
+        run: python3 -m unittest discover -s tools -p "test_*.py"
+
+      # 인증키가 필요 없는 공개 파일만 받는다. 실패한 원본은 이전 지점을 그대로 두고, 이 단계는 실패로 표시된다.
+      - name: Fetch facility data
+        run: python3 tools/fetch_facilities.py --out docs
+
+      # 일부 원본이 실패했어도 성공한 갱신은 올린다
+      - name: Commit when changed
+        if: success() || failure()
+        run: |
+          files="docs/toy-libraries.json docs/libraries.json docs/parks.json"
+          if [ -z "$(git status --porcelain -- $files)" ]; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $files
+          git commit -m "data: 장난감도서관·도서관·공원 갱신 ($(date -u +%F))"
+          git pull --rebase origin main
+          git push
