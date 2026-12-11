@@ -1,7 +1,34 @@
 """fetch_facilities.py 의 변환·병합 규칙 시험(네트워크 없음). python -m unittest discover -s tools -p "test_*.py" """
+import io
 import unittest
+import urllib.error
 
 import fetch_facilities as f
+
+
+class RetryTest(unittest.TestCase):
+    def flaky(self, failures):
+        calls = []
+
+        class Op:
+            def open(self, req, timeout):
+                calls.append(1)
+                if len(calls) <= failures:
+                    raise urllib.error.URLError("handshake timed out")
+                return io.BytesIO(b"ok")
+
+        return Op(), calls
+
+    def test_접속이_안_되면_두_번까지_다시_해_본다(self):
+        op, calls = self.flaky(2)
+        self.assertEqual(b"ok", f.fetch(op, "https://example.invalid", wait=0))
+        self.assertEqual(3, len(calls))
+
+    def test_세_번_다_안_되면_실패한다(self):
+        op, calls = self.flaky(3)
+        with self.assertRaises(urllib.error.URLError):
+            f.fetch(op, "https://example.invalid", wait=0)
+        self.assertEqual(3, len(calls))
 
 
 class RegionTest(unittest.TestCase):

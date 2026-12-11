@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -283,11 +284,17 @@ def opener():
     return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
-def fetch(op, url, data=None, referer=PORTAL):
+def fetch(op, url, data=None, referer=PORTAL, wait=20):
     req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None,
                                  headers={"User-Agent": "Mozilla/5.0", "X-Requested-With": "XMLHttpRequest", "Referer": referer})
-    with op.open(req, timeout=120) as r:
-        return r.read()
+    for left in (2, 1, 0):
+        try:
+            with op.open(req, timeout=120) as r:
+                return r.read()
+        except OSError:      # 접속 실패·시간 초과. GitHub 에서 공공데이터포털 접속이 가끔 안 된다
+            if not left:
+                raise
+            time.sleep(wait)
 
 
 def download_file(pk):
