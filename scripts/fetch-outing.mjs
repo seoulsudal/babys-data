@@ -69,6 +69,24 @@ const UNTIL = ymd(new Date(now.getTime() + EVENT_WINDOW_DAYS * 86400000));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 
+const ATTEMPTS = 4;                    // GitHub 서버에서 국내 API 접속이 가끔 끊기거나 시간이 초과된다
+const RETRY_PAUSE_MS = Number(process.env.OUTING_RETRY_PAUSE_MS || 5000);     // 첫 재시도 전 대기(이후 두 배씩: 5·10·20초)
+
+/** 접속 실패·시간 초과·5xx 는 다시 시도한다. 오류 문구에는 주소를 담지 않는다(키가 들어 있다). */
+async function fetchText(url, attempts = ATTEMPTS) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      const text = await res.text();
+      if (res.status >= 500 || res.status === 429) throw new Error(`HTTP ${res.status}`);
+      return { status: res.status, text };
+    } catch (e) {
+      if (attempt >= attempts) throw new Error(`네트워크 오류 ${e.cause?.code || e.message} (${attempts}회 시도)`);
+      await sleep(RETRY_PAUSE_MS * 2 ** (attempt - 1));
+    }
+  }
+}
+
 async function readJson(file, fallback) {
   try { return JSON.parse(await readFile(file, "utf8")); } catch { return fallback; }
 }
@@ -92,12 +110,12 @@ async function tour(op, params = {}) {
   const url = new URL(`${TOUR_BASE}/${op}`);
   url.search = new URLSearchParams({ serviceKey: key, MobileOS: "ETC", MobileApp: "babys", _type: "json", ...params }).toString();
 
-  const res = await fetch(url);
-  const text = await res.text();
+  // 상세 조회는 한 번만: 실패하면 건너뛰고 다음 실행에서 채운다(수백 건을 모두 재시도하면 작업 제한 시간 20분을 넘긴다)
+  const { status, text } = await fetchText(url, op.startsWith("detail") ? 1 : ATTEMPTS);
   let json;
   try { json = JSON.parse(text); } catch {
     if (/LIMITED_NUMBER|EXCEEDS/i.test(text)) throw new Error("TOUR_BUDGET");
-    throw new Error(`TourAPI ${op}: JSON 아님 (${res.status})`);       // 응답 본문(키가 들어갈 수 있음)은 출력하지 않는다
+    throw new Error(`TourAPI ${op}: JSON 아님 (${status})`);       // 응답 본문(키가 들어갈 수 있음)은 출력하지 않는다
   }
   const header = json?.response?.header;
   if (header && header.resultCode !== "0000") {
@@ -192,10 +210,9 @@ async function collectSeoul() {
   const rows = [];
   const step = 1000;
   for (let start = 1; start <= 50000; start += step) {
-    const res = await fetch(`${SEOUL_BASE}/${key}/json/culturalEventInfo/${start}/${start + step - 1}/`);
-    const text = await res.text();
+    const { status, text } = await fetchText(`${SEOUL_BASE}/${key}/json/culturalEventInfo/${start}/${start + step - 1}/`);
     let json;
-    try { json = JSON.parse(text); } catch { throw new Error(`서울 API: JSON 아님 (${res.status})`); }
+    try { json = JSON.parse(text); } catch { throw new Error(`서울 API: JSON 아님 (${status})`); }
     const data = json.culturalEventInfo;
     if (!data) throw new Error("서울 API 오류: 응답 구조가 다르다");
     const code = data.RESULT?.CODE;

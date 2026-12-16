@@ -16,11 +16,13 @@ const compact = (s) => s.replaceAll("-", "");
 const day = (offset) => ymd(new Date(Date.now() + offset * 86400000));
 
 /** 가짜 TourAPI·서울 API. calls 에 호출한 연산 이름을 쌓는다. */
-function fakeServer({ tourPlaces = 1, seoulRows = 1, placeRegions = ["11"] } = {}) {
+function fakeServer({ tourPlaces = 1, seoulRows = 1, placeRegions = ["11"], drop = [] } = {}) {
   const calls = [];
   const festivalRegions = [];
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://x");
+    const i = drop.findIndex((p) => url.pathname.includes(p));
+    if (i >= 0) { drop.splice(i, 1); return req.socket.destroy(); }      // 한 번만 접속을 끊는다
     const send = (obj) => { res.setHeader("content-type", "application/json"); res.end(JSON.stringify(obj)); };
     if (url.pathname.startsWith("/tour/")) {
       const op = url.pathname.split("/").pop();
@@ -184,5 +186,16 @@ test("후보가 하나도 없는 지역은 경고로 남기되 실패하지는 �
     assert.ok(warn, r.out);
     assert.match(warn, /전남광주/);
     assert.doesNotMatch(warn, /서울/);                                                      // 서울은 후보가 있다
+  } finally { server.close(); await rm(root, { recursive: true, force: true }); }
+});
+
+test("접속이 한 번 끊겨도 다시 시도해 관광공사·서울 자료를 모두 받는다", async () => {
+  const { server, port } = await fakeServer({ drop: ["searchFestival2", "culturalEventInfo"] });
+  const root = await setup(dummy(2));
+  try {
+    const r = await run(root, port, { OUTING_RETRY_PAUSE_MS: "1" });
+    assert.equal(r.code, 0, r.out);
+    assert.doesNotMatch(r.out, /실패/);
+    assert.equal((await readOut(root)).items.length, 3);
   } finally { server.close(); await rm(root, { recursive: true, force: true }); }
 });
