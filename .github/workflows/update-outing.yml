@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-24.04   # ubuntu-latest 는 2026-10-19 부터 Ubuntu 26 으로 바뀌므로 고정한다
-    timeout-minutes: 20
+    timeout-minutes: 40      # 재시도 두 번(5분 대기)까지 하면 평소보다 20분쯤 더 걸린다
     steps:
       - uses: actions/checkout@v7
 
@@ -41,7 +41,14 @@ jobs:
           # 공공데이터포털 일반 인증키: 예방접종 점검(check-vcninfo)과 같은 Secret. 한국관광공사 국문 관광정보 서비스 활용신청이 승인된 계정이어야 한다
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
-        run: node scripts/fetch-outing.mjs
+        # 공공데이터포털·TourAPI 연결이 몇 분씩 막히는 일이 있어(2026-12-14~18 연결 시간 초과로 여러 번 실패), 실패하면 5분 뒤 처음부터 두 번 더 해 본다.
+        # 실패한 시도는 파일을 바꾸지 않으므로 처음부터 다시 해도 안전하다(약국 수집과 같은 방식).
+        run: |
+          for i in 1 2 3; do
+            node scripts/fetch-outing.mjs && exit 0
+            [ "$i" -lt 3 ] && { echo "::warning::$i번째 시도 실패, 5분 뒤 다시 시도"; sleep 300; }
+          done
+          exit 1
 
       # 이후 단계가 실패해도 이미 쓴 API 호출 결과는 남기도록 항상 저장한다
       - name: Save detail cache
