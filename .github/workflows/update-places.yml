@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-24.04   # ubuntu-latest 는 2026-10-19 부터 Ubuntu 26 으로 바뀌므로 고정한다
-    timeout-minutes: 10
+    timeout-minutes: 100     # 5분 대기 두 번 + 1시간 대기 한 번 + 시도 네 번까지
     steps:
       - uses: actions/checkout@v7
 
@@ -27,7 +27,16 @@ jobs:
       # 인증키가 필요 없다(서울 열린데이터광장의 공개 조회). 응답 구조가 바뀌었거나 0건이거나
       # 이전보다 절반 미만으로 줄었으면 이 단계가 실패하고 기존 docs/places.json 은 그대로 남는다.
       - name: Fetch and validate places
-        run: python tools/fetch_places.py --out docs/places.json
+        # 한 달에 한 번이라 그날 실패하면 다음 달까지 갱신되지 않는다. 실패하면 5분 뒤 두 번, 그래도 안 되면 1시간 뒤 마지막으로 한 번 더 한다(매일 수집과 같은 방식).
+        # 실패한 시도는 파일을 바꾸지 않으므로 처음부터 다시 해도 안전하다.
+        run: |
+          i=0
+          for wait in 300 300 3600 0; do
+            i=$((i + 1))
+            python tools/fetch_places.py --out docs/places.json && exit 0
+            [ "$wait" -gt 0 ] && { echo "::warning::$i번째 시도 실패, $((wait / 60))분 뒤 다시 시도"; sleep "$wait"; }
+          done
+          exit 1
 
       - name: Commit when changed
         run: |
