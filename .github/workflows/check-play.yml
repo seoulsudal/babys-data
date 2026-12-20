@@ -1,0 +1,23 @@
+name: Check play data
+
+# 놀이 자료(docs/play.json)는 앱 저장소에서 검수를 마친 항목만 뽑아 사람이 올린다.
+# 올린 파일이 규칙을 어기면 이 검사가 실패해 알린다(앱도 같은 규칙으로 파일 전체를 거부하고 마지막 정상본을 계속 쓴다).
+on:
+  push:
+    paths: ["docs/play.json", "scripts/play-lib*.mjs", ".github/workflows/check-play.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Test and check play data
+        run: node --test scripts/play-lib.test.mjs
