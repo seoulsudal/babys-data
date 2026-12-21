@@ -38,7 +38,11 @@ async function fetchRows() {
       const res = await fetch(url, { headers: { "User-Agent": "babys-data-collector", Accept: "application/json" }, signal: AbortSignal.timeout(30000) });
       const text = await res.text();
       if (res.status >= 500 || res.status === 429) throw new Error(`HTTP ${res.status}`);
-      if (res.status !== 200) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
+      if (res.status !== 200) {
+        // 거절 이유를 알 수 있게 서버가 준 안내 글만 짧게 남긴다(키는 지운다, 줄바꿈·태그 제거)
+        const why = redact(text).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+        throw Object.assign(new Error(`HTTP ${res.status}${why ? ` — ${why}` : ""}${res.headers.get("server") ? ` [server: ${res.headers.get("server")}]` : ""}`), { fatal: true });
+      }
       let json;
       try { json = JSON.parse(text); } catch { throw Object.assign(new Error("JSON 이 아닌 응답(인증 실패·점검 안내 페이지일 수 있습니다)"), { fatal: true }); }
       const rows = extractRows(json);
