@@ -1,9 +1,9 @@
 name: Update nursing room data
 
 on:
-  schedule:
-    # 하루 한 번(UTC 15:40 = 한국 시간 00:40. 다른 수집과 겹치지 않게 비켜 둔다)
-    - cron: "40 15 * * *"
+  # 자동 실행은 껐다. 운영사 서버(nginx)가 GitHub Actions 접속을 403 으로 막는다(2026-12-21 로그로 확인).
+  # 운영사가 허용해 주면 아래 두 줄을 되살린다:  schedule: [{ cron: "40 15 * * *" }]
+  # 지금은 PC 에서 tools/update-nursing.ps1 로 갱신한다.
   workflow_dispatch:   # Actions 탭에서 손으로 실행
 
 permissions:
