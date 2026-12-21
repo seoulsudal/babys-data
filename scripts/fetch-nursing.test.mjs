@@ -26,6 +26,7 @@ function fakeServer(mode = "ok", body = LIST) {
     if (mode === "down") return req.socket.destroy();
     if (mode === "html") { res.setHeader("content-type", "text/html"); return res.end("<html>점검 중</html>"); }
     if (mode === "badkey") { res.statusCode = 401; return res.end("{}"); }
+    if (mode === "forbidden") { res.statusCode = 403; res.setHeader("server", "fake-waf"); return res.end(`<html><body>Access Denied ${"A".repeat(140)} ${req.url}</body></html>`); }
     res.setHeader("content-type", "application/json");
     res.end(JSON.stringify(mode === "wrapped" ? { roomList: { room: body } } : body));
   });
@@ -158,4 +159,17 @@ test("실제 응답 모양: gpsLat/gpsLong 문자열 좌표, 알 수 없는 최�
   assert.equal(nursingItem({ ...row, zoneName: "전북특별자치도", address: "전북특별자치도 김제시 1" }).sido, "전북");
   assert.deepEqual(extractRows({ resultCode: "00", whateverName: [row] }), [row]);
   assert.equal(extractRows({ resultCode: "00", note: "없음" }), null);
+});
+
+test("403이면 서버가 준 거절 이유를 로그에 남기되 키는 가린다", async () => {
+  const { server, port } = await fakeServer("forbidden");
+  const root = await setup(5);
+  try {
+    const r = await run(root, port);
+    assert.notEqual(r.code, 0);
+    assert.match(r.out, /HTTP 403/);
+    assert.match(r.out, /Access Denied/);
+    assert.match(r.out, /fake-waf/);
+    assert.ok(!r.out.includes("TESTKE"), "로그에 키(일부 포함)가 있다");
+  } finally { server.close(); await rm(root, { recursive: true, force: true }); }
 });
