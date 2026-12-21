@@ -101,7 +101,7 @@ test("빈 목록·번호 충돌·좌표 전부 없음·절반 미만이면 게�
   };
   for (const [name, body] of Object.entries(cases)) {
     const { server, port } = await fakeServer("ok", body);
-    const root = await setup(5);
+    const root = await setup(1)   // 건수 가드에 먼저 걸리지 않게 기준을 1건으로: 각 규칙이 따로 막는지 본다;
     try {
       const before = await readFile(join(root, "docs/nursing-rooms.json"), "utf8");
       const r = await run(root, port);
