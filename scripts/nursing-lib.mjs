@@ -14,6 +14,13 @@ export function sidoOf(name) {
   return SIDO.find(([, re]) => re.test(t))?.[0] ?? null;
 }
 
+/** "전남광주통합특별시"는 광주(자치구)와 전남(시·군)이 한 이름이라 시군구로 나눈다. 아니면 일반 규칙. */
+function sidoOfRow(row) {
+  const zone = String(row.zoneName ?? "").trim();
+  if (/^전남광주/.test(zone)) return /구$/.test(String(row.cityName ?? "").trim()) ? "광주" : "전남";
+  return sidoOf(zone);
+}
+
 const str = (v) => (v == null ? "" : String(v).trim());
 
 /** 응답 본문 객체에서 시설 배열을 찾는다(명세의 roomList/room 이거나 그 변형). 못 찾으면 null. */
@@ -28,11 +35,13 @@ export function extractRows(json) {
     if (inner) return inner;
     if (typeof v === "object" && ("roomNo" in v || "roomName" in v)) return [v];   // 한 건뿐이면 객체로 오는 API 가 있다
   }
+  // 최상위 키 이름을 모를 때: roomNo 를 가진 객체의 배열이면 그것이 목록이다
+  for (const v of Object.values(json)) if (Array.isArray(v) && v.some((r) => r && typeof r === "object" && "roomNo" in r)) return v;
   return null;
 }
 
-const LAT_KEYS = /^(lat|latitude|wgs84lat|ycoord|ypos|y)$/i;
-const LNG_KEYS = /^(lng|lon|long|longitude|wgs84lon|xcoord|xpos|x)$/i;
+const LAT_KEYS = /^(gps)?(lat|latitude|wgs84lat|ycoord|ypos|y)$/i;   // 실제 응답: gpsLat
+const LNG_KEYS = /^(gps)?(lng|lon|long|longitude|wgs84lon|xcoord|xpos|x)$/i;   // 실제 응답: gpsLong
 
 /** 한 행에서 위도·경도를 찾는다(범위·뒤바뀜 검증 포함). 못 찾거나 이상하면 null. 키 이름 이외의 값은 로그에 쓰지 않는다. */
 export function extractCoords(row) {
@@ -70,7 +79,7 @@ function telOf(v) {
 /** 한 행을 앱 항목으로. 번호·이름·주소·시도 중 하나라도 없으면 null. 같은 건물의 다른 방은 번호가 달라 합치지 않는다. */
 export function nursingItem(row) {
   const id = str(row.roomNo), name = str(row.roomName), address = str(row.address);
-  const sido = sidoOf(row.zoneName) ?? sidoOf(address);
+  const sido = sidoOfRow(row) ?? sidoOf(address);
   if (!id || !name || !address || !sido) return null;
   const item = { id, name, type: typeOf(row.roomTypeCode), father: fatherOf(row.fatherUseCode, row.fatherUseNm), address, sido };
   const place = str(row.location);

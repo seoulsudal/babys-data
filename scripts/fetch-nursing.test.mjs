@@ -7,7 +7,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildItems, extractCoords, nursingItem, sidoOf } from "./nursing-lib.mjs";
+import { buildItems, extractCoords, extractRows, nursingItem, sidoOf } from "./nursing-lib.mjs";
 
 const SCRIPT = resolve(dirname(fileURLToPath(import.meta.url)), "fetch-nursing.mjs");
 const KEY = "TESTKEY-abc123";
@@ -147,4 +147,15 @@ test("변환 규칙: 종류·아빠 이용·시도·좌표·전화", () => {
 test("같은 주소의 다른 방은 합치지 않는다", () => {
   const { items } = buildItems([row(1, { address: "서울특별시 가나구 같은주소 1" }), row(2, { address: "서울특별시 가나구 같은주소 1" })]);
   assert.equal(items.length, 2);
+});
+
+test("실제 응답 모양: gpsLat/gpsLong 문자열 좌표, 알 수 없는 최상위 키의 배열, 전남광주통합특별시", () => {
+  const row = { roomNo: "4159", roomName: "가상건강센터", cityName: "광양시", zoneName: "전남광주통합특별시", townName: "성황3길", roomTypeCode: "3", roomTypeName: "가족수유실",
+    managerTelNo: "061-797-4894", address: "전남광주통합특별시 광양시 성황3길 19", location: "2층 복도 끝", fatherUseCode: "1", fatherUseNm: "아빠이용가능", gpsLat: "34.9375541868844", gpsLong: "127.677824594904" };
+  assert.deepEqual(extractCoords(row), { lat: 34.9375541868844, lng: 127.677824594904 });
+  assert.equal(nursingItem(row).sido, "전남");
+  assert.equal(nursingItem({ ...row, roomNo: "9", cityName: "광산구", address: "전남광주통합특별시 광산구 가상로 1" }).sido, "광주");
+  assert.equal(nursingItem({ ...row, zoneName: "전북특별자치도", address: "전북특별자치도 김제시 1" }).sido, "전북");
+  assert.deepEqual(extractRows({ resultCode: "00", whateverName: [row] }), [row]);
+  assert.equal(extractRows({ resultCode: "00", note: "없음" }), null);
 });
