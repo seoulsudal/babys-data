@@ -35,7 +35,7 @@ async function fetchRows() {
   let last = "";
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      const res = await fetch(url, { headers: { "User-Agent": "babys-data-collector", Accept: "application/json" }, signal: AbortSignal.timeout(30000) });
       const text = await res.text();
       if (res.status >= 500 || res.status === 429) throw new Error(`HTTP ${res.status}`);
       if (res.status !== 200) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
