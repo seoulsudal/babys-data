@@ -22,3 +22,25 @@ test("git push 를 하는 워크플로는 올리기 전에 git pull --rebase 로
   }
   assert.ok(pushing.length >= 4, `push 하는 워크플로를 ${pushing.length}개만 찾았다(검사가 헛돌고 있다)`);
 });
+
+// 공공데이터포털 연결은 배정된 컴퓨터(러너)에 따라 막힌다. 막힌 러너 안에서 기다렸다 다시 하면 소용이 없었다(2026-12-20~27 실패 10건 모두 네 번 다 실패).
+// 그래서 실패하면 다음 작업(job)이 새 러너에서 이어받고, 마지막 작업까지 실패해야 전체가 실패한다.
+for (const f of ["update-outing.yml", "update-pharmacy.yml", "update-moonlight.yml", "check-vcninfo.yml"]) {
+  test(`${f}: 실패하면 새 러너의 다음 작업이 이어받고, 마지막 작업만 실패로 끝난다`, async () => {
+    const text = (await readFile(join(DIR, f), "utf8")).replace(/\r\n/g, "\n");
+    const jobs = text.slice(text.indexOf("\njobs:\n") + 7).split(/^(?=  [\w-]+:\n)/m).filter((b) => /^  [\w-]+:\n/.test(b));
+    const ids = jobs.map((b) => b.match(/^  ([\w-]+):/)[1]);
+    assert.equal(ids.length, 4, `작업 ${ids}`);
+    assert.ok(!/\bfor wait in\b/.test(text), "같은 러너 안에서 되풀이하는 재시도가 남아 있다");
+    assert.ok(text.includes(`continue-on-error: \${{ github.job != '${ids[3]}' }}`), "마지막 작업만 실패로 끝나야 한다");
+    assert.match(jobs[0], /^    outputs: &outputs\n      result: \$\{\{ steps\.main\.outcome \}\}/m);
+    assert.match(jobs[0], /^    steps: &steps$/m);
+    assert.equal(text.match(/^        id: main$/gm)?.length, 1);
+    jobs.slice(1).forEach((b, i) => {
+      assert.match(b, new RegExp(`^    needs: ${ids[i]}$`, "m"));
+      assert.match(b, new RegExp(`^    if: needs\\.${ids[i]}\\.outputs\\.result == 'failure'$`, "m"));
+      assert.match(b, /^    outputs: \*outputs$/m);
+      assert.match(b, /^    steps: \*steps$/m);
+    });
+  });
+}

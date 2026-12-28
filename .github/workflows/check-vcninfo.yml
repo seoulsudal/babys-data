@@ -18,7 +18,13 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    steps:
+    outputs: &outputs
+      result: ${{ steps.main.outcome }}
+    steps: &steps
+      - name: Wait before the last attempt
+        if: github.job == 'last'
+        run: sleep 3600
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
@@ -29,6 +35,8 @@ jobs:
       # 인증키는 이 단계의 환경변수로만 전달하고 스크립트는 키를 출력하지 않는다.
       # 종료코드: 0 변경 없음 / 10 변경 있음(이슈로 알림) / 그 밖은 점검 실패(작업이 실패로 표시되고 알림 메일이 간다)
       - name: Check and notify
+        id: main
+        continue-on-error: ${{ github.job != 'last' }}   # 마지막 작업만 실패로 끝낸다
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           GH_TOKEN: ${{ github.token }}
@@ -51,3 +59,29 @@ jobs:
             exit 0
           fi
           gh issue create --title "예방접종 API 변경 감지 ($digest)" --body-file report.md
+
+  # 공공데이터포털 연결은 배정된 컴퓨터(러너)에 따라 막히므로, 실패하면 새 러너에서 처음부터 다시 한다(실패한 시도는 파일을 바꾸지 않는다).
+  retry1:
+    needs: check
+    if: needs.check.outputs.result == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs: *outputs
+    steps: *steps
+
+  retry2:
+    needs: retry1
+    if: needs.retry1.outputs.result == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs: *outputs
+    steps: *steps
+
+  # 포털 자체가 멈춘 경우를 위해 1시간 뒤 마지막으로 한 번 더 한다. 이것도 실패하면 전체가 실패로 끝나 알림이 간다.
+  last:
+    needs: retry2
+    if: needs.retry2.outputs.result == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    outputs: *outputs
+    steps: *steps
