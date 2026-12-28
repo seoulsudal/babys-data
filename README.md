@@ -88,6 +88,14 @@ node --test "scripts/*.test.mjs"                  # 수집 코드 시험 (키 �
 DATA_GO_KR_API_KEY=키 SEOUL_API_KEY=키 node scripts/fetch-outing.mjs --dry   # 실제 호출로 요약만 확인 (TourAPI 호출이 실제로 일어난다. 저장 안 함)
 ```
 
+## 놀이·장난감 자료 (`docs/play.json`, `check-play.yml`)
+
+앱 "놀이" 탭의 놀이 방법·장난감 활용법. 수집하지 않고 직접 쓴 글이며, **검수를 마친 항목만** 이 저장소에 올린다(초안은 앱 저장소에만 있다).
+
+- 올리는 법(사용자): 앱 저장소에서 `python tools/build_play_bundle.py --publish ../babys-data/docs/play.json` → 이 저장소에 커밋·푸시. 승인 항목이 없으면 만들지 않는다.
+- `check-play.yml` 이 올린 파일을 앱과 같은 규칙(형식 1, https 출처, 번호 중복·없는 관련 항목·월령 범위, 모두 `approved`)으로 검사하고, 어기면 실패한다.
+- 앱은 하루 한 번 받아 보고, 규칙을 어기거나 받지 못하면 마지막 정상본(처음엔 앱에 들어 있는 자료)을 계속 쓴다.
+
 ## 주간 예방접종 API 점검 (`check-vcninfo.yml`)
 
 앱의 예방접종 정보는 질병관리청 API(공공데이터포털 15084296)의 글을 사람이 구조화해 앱에 넣어 둔 정적 데이터라, 일정이 개정되어도 앱은 알 수 없습니다. 이 워크플로가 **매주 월요일**(한국 시간 12시) API를 다시 호출해 기준 스냅샷(`data/kdca-vcninfo-baseline.json`)과 비교합니다.
