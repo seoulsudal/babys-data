@@ -16,8 +16,14 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-24.04   # ubuntu-latest 는 2026-10-19 부터 Ubuntu 26 으로 바뀌므로 고정한다
-    timeout-minutes: 120     # 5분 대기 두 번 + 1시간 대기 한 번 + 시도 네 번이면 1시간 반 남짓
-    steps:
+    timeout-minutes: 20
+    outputs: &outputs
+      result: ${{ steps.main.outcome }}
+    steps: &steps
+      - name: Wait before the last attempt
+        if: github.job == 'last'
+        run: sleep 3600
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
@@ -32,26 +38,18 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: data/outing-cache.json
-          key: outing-cache-${{ github.run_id }}
+          key: outing-cache-${{ github.run_id }}-${{ github.job }}
           restore-keys: outing-cache-
 
       # 수집이 0건이거나 지금 게시된 파일의 절반 미만이면 이 단계가 실패하고 기존 docs/outing.json 은 그대로 남는다.
       - name: Fetch outing data
+        id: main
+        continue-on-error: ${{ github.job != 'last' }}   # 마지막 작업만 실패로 끝낸다
         env:
           # 공공데이터포털 일반 인증키: 예방접종 점검(check-vcninfo)과 같은 Secret. 한국관광공사 국문 관광정보 서비스 활용신청이 승인된 계정이어야 한다
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
-        # 공공데이터포털·TourAPI 연결이 몇 분씩 막히는 일이 있어(2026-12-14~18 연결 시간 초과로 여러 번 실패), 실패하면 5분 뒤 처음부터 두 번 더 해 본다.
-        # 실패한 시도는 파일을 바꾸지 않으므로 처음부터 다시 해도 안전하다(약국 수집과 같은 방식).
-        # 그래도 실패하면 1시간 뒤 마지막으로 한 번 더 한다(공개 저장소라 기다리는 시간은 비용이 없다).
-        run: |
-          i=0
-          for wait in 300 300 3600 0; do
-            i=$((i + 1))
-            node scripts/fetch-outing.mjs && exit 0
-            [ "$wait" -gt 0 ] && { echo "::warning::$i번째 시도 실패, $((wait / 60))분 뒤 다시 시도"; sleep "$wait"; }
-          done
-          exit 1
+        run: node scripts/fetch-outing.mjs
 
       # 이후 단계가 실패해도 이미 쓴 API 호출 결과는 남기도록 항상 저장한다
       - name: Save detail cache
@@ -59,9 +57,10 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: data/outing-cache.json
-          key: outing-cache-${{ github.run_id }}
+          key: outing-cache-${{ github.run_id }}-${{ github.job }}
 
       - name: Commit when changed
+        if: steps.main.outcome == 'success'
         run: |
           if [ -z "$(git status --porcelain -- docs/outing.json)" ]; then
             echo "변경 없음"
@@ -73,3 +72,29 @@ jobs:
           git commit -m "data: outing.json 갱신 ($(date -u +%F))"
           git pull --rebase origin main    # 다른 수집 작업(약국·달빛병원)이 먼저 올렸어도 이어 붙여 올린다
           git push
+
+  # 공공데이터포털 연결은 배정된 컴퓨터(러너)에 따라 막히므로, 실패하면 새 러너에서 처음부터 다시 한다(실패한 시도는 파일을 바꾸지 않는다).
+  retry1:
+    needs: update
+    if: needs.update.outputs.result == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs: *outputs
+    steps: *steps
+
+  retry2:
+    needs: retry1
+    if: needs.retry1.outputs.result == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs: *outputs
+    steps: *steps
+
+  # 포털 자체가 멈춘 경우를 위해 1시간 뒤 마지막으로 한 번 더 한다. 이것도 실패하면 전체가 실패로 끝나 알림이 간다.
+  last:
+    needs: retry2
+    if: needs.retry2.outputs.result == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    outputs: *outputs
+    steps: *steps
