@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-27T00:00:00Z",
+ "updatedAt": "2026-12-29T00:00:00Z",
  "open": true,
  "sources": {
   "cdc-2m": {
@@ -77,6 +77,11 @@
    "title": "Playing is How Toddlers Learn",
    "publisher": "미국소아과학회(AAP) HealthyChildren.org",
    "url": "https://www.healthychildren.org/English/ages-stages/toddler/fitness/Pages/Playing-is-How-Toddlers-Learn.aspx"
+  },
+  "aap-choking": {
+   "title": "Choking Prevention",
+   "publisher": "미국소아과학회(AAP) HealthyChildren.org",
+   "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
   },
   "aap-vision-1m": {
    "title": "Developmental Milestones: 1 Month",
@@ -222,6 +227,36 @@
    "title": "Stages of Play: Birth to 6 Months",
    "publisher": "ZERO TO THREE(미국 영유아 비영리기관)",
    "url": "https://www.zerotothree.org/resource/stages-of-play-from-birth-to-6-months/"
+  },
+  "wirral-asq": {
+   "title": "Ages and Stages Activities",
+   "publisher": "영국 위럴 지역보건(NHS)",
+   "url": "https://www.wchc.nhs.uk/resources/ages-and-stages-asq-activities/"
+  },
+  "pbb-massage": {
+   "title": "Baby massage",
+   "publisher": "호주 정부 지원 Pregnancy, Birth and Baby",
+   "url": "https://www.pregnancybirthbaby.org.au/babies/daily-care/baby-massage"
+  },
+  "harvard-18-36": {
+   "title": "Executive Function Activities for 18- to 36-month-olds",
+   "publisher": "하버드대 아동발달센터",
+   "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/10/Executive-Function-Activities-for-18-to-36-month-olds.pdf"
+  },
+  "aap-movement-4-7": {
+   "title": "Movement: 4 to 7 Months",
+   "publisher": "미국소아과학회(AAP) HealthyChildren.org",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx"
+  },
+  "cpsc-age": {
+   "title": "Age Determination Guidelines (2020)",
+   "publisher": "미국 소비자제품안전위원회(CPSC)",
+   "url": "https://www.cpsc.gov/s3fs-public/2020%20Age%20Determination%20Guidelines%20FINAL.pdf"
+  },
+  "kr-toy-standard": {
+   "title": "안전확인대상 어린이제품의 안전기준(부속서 6 완구)",
+   "publisher": "산업통상부",
+   "url": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%95%88%EC%A0%84%ED%99%95%EC%9D%B8%EB%8C%80%EC%83%81%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A0%9C%ED%92%88%EC%9D%98%EC%95%88%EC%A0%84%EA%B8%B0%EC%A4%80"
   },
   "ztt-24-36": {
    "title": "Play Activities for 24 to 36 Months",
@@ -408,6 +443,10 @@
     },
     {
      "text": "처음엔 짧게, 아이가 힘들어하면 바로 안아 줘요."
+    },
+    {
+     "text": "앉아서 팔에 엎드리게 안고 다른 손으로 머리와 목을 받쳐 줘요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -422,11 +461,13 @@
    ],
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
-    "푹신한 이불 위가 아닌 단단한 바닥에서 해요."
+    "푹신한 이불 위가 아닌 단단한 바닥에서 해요.",
+    "팔에 안았을 때는 걷거나 흔들지 않아요."
    ],
    "related": [],
    "sources": [
     "aap-baby-active",
+    "wirral-asq",
     "cdc-2m"
    ],
    "icon": "move",
@@ -434,7 +475,7 @@
    "review": "approved",
    "beforeStart": "잠잘 때는 반드시 바로 눕혀요.",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "AAP 영아 활동(0개월~): 0~3개월: 깨어 있을 때 지켜보며 엎드리기 / CDC 2개월(2개월~): 눈높이에 장난감을 두고 엎드려 놀기",
+   "ageBasisNote": "AAP 영아 활동(0개월~): 0~3개월: 깨어 있을 때 지켜보며 엎드리기 / CDC 2개월(2개월~): 눈높이에 장난감을 두고 엎드려 놀기 / 위럴 NHS(1개월~): 1~4개월: 팔에 엎드리게 안고 머리와 목 받치기",
    "reviewReason": ""
   },
   {
@@ -563,6 +604,10 @@
     },
     {
      "text": "발가락도 같은 방법으로 천천히 세어요."
+    },
+    {
+     "text": "팔과 다리도 톡톡 짚으며 이름을 말해 줘요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -581,13 +626,14 @@
    "related": [],
    "sources": [
     "nhs-moves",
-    "alaska-0-3"
+    "alaska-0-3",
+    "wirral-asq"
    ],
    "icon": "hide",
    "image": "play_finger-count",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "NHS 몸 놀이(0개월~): 신생아와 손가락·발가락 세기 / 알래스카주(0개월~): 0~6개월: 손가락·발가락을 말하며 움직여 주기",
+   "ageBasisNote": "NHS 몸 놀이(0개월~): 신생아와 손가락·발가락 세기 / 알래스카주(0개월~): 0~6개월: 손가락·발가락을 말하며 움직여 주기 / 위럴 NHS(1개월~): 1~4개월: 팔다리를 짚을 때마다 소리 내고 이름 말하기 · BABYS 응용: 0개월과 5개월은 BABYS 범위",
    "reviewReason": ""
   },
   {
@@ -666,6 +712,10 @@
     },
     {
      "text": "눈, 코, 입을 하나씩 가리키며 말해요."
+    },
+    {
+     "text": "8개월 무렵부터 웃는 얼굴, 놀란 얼굴을 함께 지어 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -686,13 +736,14 @@
    "sources": [
     "hse-0-6",
     "tres-3-8",
-    "hse-play"
+    "hse-play",
+    "wirral-asq"
    ],
    "icon": "hide",
    "image": "play_mirror",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "HSE 0~6개월(0개월~): 거울 앞에서 놀기 / Tresillian 3~8개월(4개월~): 아기용 안전 거울 보기(지켜보며) / HSE 놀이(6개월~): 6~12개월: 거울 같은 놀잇감",
+   "ageBasisNote": "HSE 0~6개월(0개월~): 거울 앞에서 놀기 / Tresillian 3~8개월(4개월~): 아기용 안전 거울 보기(지켜보며) / HSE 놀이(6개월~): 6~12개월: 거울 같은 놀잇감 / 위럴 NHS(8개월~): 8~12개월: 거울 앞에서 함께 표정 짓기",
    "reviewReason": ""
   },
   {
@@ -918,7 +969,7 @@
    "prep": "toy",
    "minutes": 3,
    "materials": [
-    "색이 뚜렷한 장난감"
+    "색이 뚜렷한 장난감이나 작은 양말"
    ],
    "steps": [
     {
@@ -929,6 +980,10 @@
     },
     {
      "text": "눈으로 따라오면 반대쪽으로도 움직여요."
+    },
+    {
+     "text": "작은 양말을 손가락에 끼우고 움직여 보여 줘도 돼요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -942,18 +997,20 @@
     }
    ],
    "cautions": [
-    "보호자가 곁에서 지켜보는 가운데 해요."
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "양말을 입에 넣거나 얼굴에 덮지 않게 해요."
    ],
    "related": [],
    "sources": [
     "ztt-0-6",
-    "unicef-ccd"
+    "unicef-ccd",
+    "wirral-asq"
    ],
    "icon": "hide",
    "image": "play_eye-follow",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "ZTT 0~6개월(0개월~): 얼굴에서 25~30cm 앞 물건을 천천히 움직이기 / 유니세프 상담 카드(0개월~): 1주~6개월: 색깔 있는 물건을 천천히 움직여 보여 주기",
+   "ageBasisNote": "ZTT 0~6개월(0개월~): 얼굴에서 25~30cm 앞 물건을 천천히 움직이기 / 유니세프 상담 카드(0개월~): 1주~6개월: 색깔 있는 물건을 천천히 움직여 보여 주기 / 위럴 NHS(1개월~): 1~4개월: 손가락에 끼운 작은 양말을 천천히 움직이기",
    "reviewReason": ""
   },
   {
@@ -1028,6 +1085,10 @@
     },
     {
      "text": "“까꿍!” 하며 얼굴을 보여 줘요."
+    },
+    {
+     "text": "6개월 무렵부터 아이가 손으로 눈을 가리면 “어디 있지?” 하고 기다려요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -1046,13 +1107,15 @@
    "related": [],
    "sources": [
     "cdc-4m",
+    "wirral-asq",
+    "alaska-0-3",
     "cdc-9m"
    ],
    "icon": "hide",
    "image": "play_peekaboo",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 4개월(4개월~): 까꿍 / CDC 9개월(9개월~): 천을 쓰고 까꿍",
+   "ageBasisNote": "CDC 4개월(4개월~): 까꿍 / CDC 9개월(9개월~): 천을 쓰고 까꿍 / 위럴 NHS(4개월~): 4~8개월: 손으로 하는 까꿍, 아이에게 차례 주기 / 알래스카주(6개월~): 6~12개월: 아이 손으로 아이 눈을 가렸다 떼며 보여 주기, 나중에는 아이가 스스로 가렸다 열기(16쪽)",
    "reviewReason": ""
   },
   {
@@ -1078,6 +1141,10 @@
     },
     {
      "text": "“바바”, “마마”처럼 쉬운 소리를 더해 봐요."
+    },
+    {
+     "text": "높은 소리, 낮은 소리, 속삭임으로도 바꿔 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -1094,13 +1161,14 @@
    "related": [],
    "sources": [
     "cdc-4m",
+    "wirral-asq",
     "cdc-9m"
    ],
    "icon": "music",
    "image": "play_babble-back",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 4개월(4개월~): 옹알이에 번갈아 대답 / CDC 9개월(9개월~): 아기 소리를 따라 하며 낱말 붙이기",
+   "ageBasisNote": "CDC 4개월(4개월~): 옹알이에 번갈아 대답 / CDC 9개월(9개월~): 아기 소리를 따라 하며 낱말 붙이기 / 위럴 NHS(4개월~): 4~8개월: 높고 낮은 목소리와 속삭임으로 번갈아 소리 내기",
    "reviewReason": ""
   },
   {
@@ -1249,7 +1317,11 @@
      "text": "건네고 받는 차례를 즐겨요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가는 작은 물건은 쓰지 않아요.",
+    "부품이 떨어질 수 있는 장난감은 쓰지 않아요."
+   ],
    "related": [],
    "sources": [
     "cdc-6m",
@@ -1266,7 +1338,7 @@
    "id": "first-book",
    "kind": "play",
    "title": "그림책 함께 보기",
-   "minMonths": 4,
+   "minMonths": 1,
    "maxMonths": 37,
    "areas": [
     "language",
@@ -1276,7 +1348,8 @@
    "prep": "toy",
    "minutes": 10,
    "materials": [
-    "그림책"
+    "그림책",
+    "그림에 나온 큰 물건(20개월 무렵부터)"
    ],
    "steps": [
     {
@@ -1286,7 +1359,11 @@
      "text": "그림책을 펼쳐 그림을 가리키며 이름을 말해 줘요."
     },
     {
-     "text": "아이가 책장을 두드리거나 넘기면 기다려 줘요.",
+     "optional": true,
+     "text": "4개월 무렵부터 책장을 두드리거나 넘기면 기다려 줘요."
+    },
+    {
+     "text": "20개월 무렵부터 그림 속 컵이나 신발을 집에서 찾아봐요.",
      "optional": true
     }
    ],
@@ -1300,11 +1377,14 @@
      "text": "그림을 보고 가리켜 봐요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "깨지는 물건이나 작은 물건은 찾지 않아요."
+   ],
    "related": [
     "picture-book"
    ],
    "sources": [
+    "wirral-asq",
     "cdc-4m",
     "nhs-play",
     "cdc-6m"
@@ -1313,7 +1393,7 @@
    "image": "play_first-book",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 4개월(4개월~): 책 읽기·노래 / NHS 놀이(4개월~): 4개월부터: 책 함께 보기 / CDC 6개월(6개월~): 매일 그림책 읽기",
+   "ageBasisNote": "CDC 4개월(4개월~): 책 읽기·노래 / NHS 놀이(4개월~): 4개월부터: 책 함께 보기 / CDC 6개월(6개월~): 매일 그림책 읽기 / 위럴 NHS(1개월~): 1~4개월: 간단한 책 읽어 주기, 20~24개월: 그림에서 물건 찾기, 똑같은 물건 찾기(둘을 이은 것은 BABYS 응용)",
    "reviewReason": ""
   },
   {
@@ -1444,6 +1524,10 @@
     },
     {
      "text": "“보들보들”, “까슬까슬” 하고 느낌을 말해 줘요."
+    },
+    {
+     "text": "부드러운 천을 손등과 발등에도 살살 대 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -1463,13 +1547,14 @@
    "related": [],
    "sources": [
     "unicef-21",
+    "wirral-asq",
     "tres-3-8"
    ],
    "icon": "sensory",
    "image": "play_fabric-feel",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "유니세프 21가지(4개월~): 여러 천을 만지며 느낌 말해 주기 / Tresillian 3~8개월(5개월~): 부드러운 담요 등 여러 촉감",
+   "ageBasisNote": "유니세프 21가지(4개월~): 여러 천을 만지며 느낌 말해 주기 / Tresillian 3~8개월(5개월~): 부드러운 담요 등 여러 촉감 / 위럴 NHS(4개월~): 4~8개월: 부드러운 천으로 살살 문지르며 느낌 말하기",
    "reviewReason": ""
   },
   {
@@ -1637,7 +1722,7 @@
    "kind": "play",
    "title": "손가락 놀이 노래",
    "minMonths": 6,
-   "maxMonths": 24,
+   "maxMonths": 37,
    "areas": [
     "language",
     "fine"
@@ -1671,13 +1756,15 @@
    "related": [],
    "sources": [
     "harvard-6m",
-    "hu5-play"
+    "hu5-play",
+    "harvard-18-36",
+    "wirral-asq"
    ],
    "icon": "music",
    "image": "play_hand-song",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "하버드 6개월(6개월~): 손동작이 있는 노래 부르기 / NHS Under 5s(6개월~): 6~12개월: 손동작 노래",
+   "ageBasisNote": "하버드 6개월(6개월~): 손동작이 있는 노래 부르기 / NHS Under 5s(6개월~): 6~12개월: 손동작 노래 / 위럴 NHS(20개월~): 20~24개월: 손동작이 있는 노래 / 하버드 18~36개월(18개월~): 18~36개월: 손동작이 있는 노래와 말놀이",
    "reviewReason": ""
   },
   {
@@ -1863,12 +1950,12 @@
    "prep": "household",
    "minutes": 10,
    "materials": [
-    "입구가 넓은 통",
-    "큰 블록이나 공"
+    "입구가 넓은 통이나 바구니",
+    "큰 블록이나 공, 둥글게 만 양말"
    ],
    "steps": [
     {
-     "text": "입구가 넓은 통과 충분히 큰 공·블록을 준비해요."
+     "text": "입구가 넓은 통과 충분히 큰 공·블록이나 만 양말을 준비해요."
     },
     {
      "text": "하나를 넣는 모습을 보여 주고 아이에게 건네요."
@@ -1895,6 +1982,7 @@
     "blocks"
    ],
    "sources": [
+    "wirral-asq",
     "cdc-9m",
     "cdc-18m"
    ],
@@ -1902,7 +1990,7 @@
    "image": "play_in-out",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 9개월(9개월~): 통에서 블록 쏟고 다시 넣기 / CDC 18개월(18개월~): 통에 블록 넣고 빼기",
+   "ageBasisNote": "CDC 9개월(9개월~): 통에서 블록 쏟고 다시 넣기 / CDC 18개월(18개월~): 통에 블록 넣고 빼기 / 위럴 NHS(8개월~): 8~12개월: 양말을 서랍에 넣고 꺼내기(손 끼임 때문에 바구니로 바꿈)",
    "reviewReason": ""
   },
   {
@@ -1928,6 +2016,10 @@
     },
     {
      "text": "아이가 따라 하면 함께 웃어요."
+    },
+    {
+     "text": "“곤지곤지”처럼 짧은 손동작도 천천히 보여 줘요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -1944,13 +2036,14 @@
    "related": [],
    "sources": [
     "aap-baby-play",
+    "wirral-asq",
     "cdc-9m"
    ],
    "icon": "music",
    "image": "play_clap-song",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 9개월(9개월~): 빠이빠이 손 흔들기 / AAP 영아 놀이(0개월~): 0~3개월: 짝짜꿍 노래 · BABYS 응용: 손뼉과 인사를 한 놀이로 묶은 것은 BABYS 응용(9개월은 손 흔들기 기준)",
+   "ageBasisNote": "CDC 9개월(9개월~): 빠이빠이 손 흔들기 / AAP 영아 놀이(0개월~): 0~3개월: 짝짜꿍 노래 / 위럴 NHS(8개월~): 8~12개월: 짝짜꿍과 흉내 놀이(곤지곤지는 BABYS 응용) · BABYS 응용: 손뼉과 인사를 한 놀이로 묶은 것은 BABYS 응용(9개월은 손 흔들기 기준)",
    "reviewReason": ""
   },
   {
@@ -1967,11 +2060,11 @@
    "prep": "toy",
    "minutes": 10,
    "materials": [
-    "크고 가벼운 블록"
+    "크고 가벼운 블록이나 씻어 말린 빈 상자"
    ],
    "steps": [
     {
-     "text": "보호자가 크고 가벼운 블록을 두세 개 낮게 쌓아요."
+     "text": "보호자가 크고 가벼운 블록이나 빈 상자를 두세 개 낮게 쌓아요."
     },
     {
      "text": "아이가 건드려 무너뜨리면 “와르르!” 하고 말해요."
@@ -1993,27 +2086,29 @@
    ],
    "cautions": [
     "작은 부품은 입에 넣지 않도록 아이 손이 닿지 않는 곳에 두어요.",
-    "보호자가 곁에서 지켜보는 가운데 해요."
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "빈 상자는 작은 뚜껑과 비닐을 떼고 써요."
    ],
    "related": [
     "blocks"
    ],
    "sources": [
     "aap-baby-play",
-    "cdc-15m"
+    "cdc-15m",
+    "wirral-asq"
    ],
    "icon": "block",
    "image": "play_stack-topple",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "AAP 영아 놀이(4개월~): 4~6개월: 보호자가 쌓은 블록을 아이가 쳐서 넘어뜨림 / CDC 15개월(15개월~): 블록 쌓고 무너뜨리기",
+   "ageBasisNote": "AAP 영아 놀이(4개월~): 4~6개월: 보호자가 쌓은 블록을 아이가 쳐서 넘어뜨림 / CDC 15개월(15개월~): 블록 쌓고 무너뜨리기 / 위럴 NHS(16개월~): 16~20개월: 우유 팩과 빈 상자로 탑 쌓기 · BABYS 응용: 8~15개월에 빈 상자를 쓰는 것은 BABYS 범위(쌓는 사람은 보호자)",
    "reviewReason": ""
   },
   {
    "id": "ball-roll",
    "kind": "play",
    "title": "공 주고받기",
-   "minMonths": 10,
+   "minMonths": 8,
    "maxMonths": 37,
    "areas": [
     "gross",
@@ -2035,6 +2130,10 @@
     {
      "text": "아이가 원하면 공을 다시 굴려 보내 봐요.",
      "optional": true
+    },
+    {
+     "text": "24개월 무렵부터 “굴려”, “던져” 하는 말을 듣고 해 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -2047,11 +2146,14 @@
      "text": "주고받는 차례를 즐겨요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요."
+   ],
    "related": [
     "ball"
    ],
    "sources": [
+    "wirral-asq",
     "aap-baby-play",
     "cdc-18m",
     "cdc-2y"
@@ -2060,14 +2162,14 @@
    "image": "play_ball-roll",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "AAP 영아 놀이(10개월~): 10~12개월: 공을 번갈아 굴리기 / CDC 18개월(18개월~): 공 굴리기 / CDC 2세(24개월~): 공 차기·굴리기",
+   "ageBasisNote": "AAP 영아 놀이(10개월~): 10~12개월: 공을 번갈아 굴리기 / CDC 18개월(18개월~): 공 굴리기 / CDC 2세(24개월~): 공 차기·굴리기 / 위럴 NHS(8개월~): 8~12개월: 공 굴려 주고 돌려받기, 24~30개월: 말로 알려 준 대로 공 굴리고 던지기",
    "reviewReason": ""
   },
   {
    "id": "pot-drum",
    "kind": "play",
    "title": "냄비 북 치기",
-   "minMonths": 12,
+   "minMonths": 8,
    "maxMonths": 25,
    "areas": [
     "sensory",
@@ -2077,17 +2179,22 @@
    "prep": "household",
    "minutes": 5,
    "materials": [
-    "냄비나 가벼운 통"
+    "가벼운 통이나 냄비",
+    "나무 숟가락(12개월 무렵부터)"
    ],
    "steps": [
     {
-     "text": "식은 냄비나 가벼운 통을 바닥에 안정되게 엎어 놓아요."
+     "text": "가벼운 통이나 식은 냄비를 바닥에 안정되게 엎어 놓아요."
     },
     {
      "text": "손바닥으로 “둥둥” 두드려 봐요."
     },
     {
      "text": "작게, 천천히 쳐 봐요."
+    },
+    {
+     "text": "12개월 무렵부터 나무 숟가락으로도 가볍게 두드려 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -2100,11 +2207,17 @@
      "text": "치는 방법을 바꿔 소리를 만들어요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "아이 귀 가까이에서 크게 울리지 않게 해요.",
+    "나무 숟가락을 입에 물고 움직이지 않게 살펴요."
+   ],
    "related": [
     "instrument"
    ],
    "sources": [
+    "alaska-0-3",
+    "wirral-asq",
     "aap-baby-play",
     "cdc-1y",
     "derby-play"
@@ -2113,7 +2226,7 @@
    "image": "play_pot-drum",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "AAP 영아 놀이(10개월~): 10~12개월: 손수 만든 북 두드리기 / CDC 1세(12개월~): 냄비·작은 악기로 소리 내기 / 더비셔 NHS 놀이(12개월~): 1~2세: 냄비·프라이팬 두드리기",
+   "ageBasisNote": "AAP 영아 놀이(10개월~): 10~12개월: 손수 만든 북 두드리기 / CDC 1세(12개월~): 냄비·작은 악기로 소리 내기 / 더비셔 NHS 놀이(12개월~): 1~2세: 냄비·프라이팬 두드리기 / 위럴 NHS(8개월~): 8~12개월: 나무 숟가락으로 통 두드리기 / 알래스카주(6개월~): 6~12개월: 냄비와 그릇을 숟가락으로 두드리기(17쪽)",
    "reviewReason": ""
   },
   {
@@ -2235,7 +2348,8 @@
    "minutes": 5,
    "materials": [
     "플라스틱 컵",
-    "수건"
+    "수건",
+    "물에 뜨는 큰 공(8개월 무렵부터)"
    ],
    "steps": [
     {
@@ -2246,6 +2360,10 @@
     },
     {
      "text": "아이가 컵을 잡고 물을 만져 봐요."
+    },
+    {
+     "text": "8개월 무렵부터 물에 뜨는 큰 공을 띄우고 잡아 봐도 돼요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -2260,12 +2378,14 @@
    ],
    "cautions": [
     "물은 얕게 담고, 물가에서는 잠깐이라도 아이 곁을 떠나지 않아요.",
-    "목욕물을 마시지 않도록 살펴요."
+    "목욕물을 마시지 않도록 살펴요.",
+    "입에 통째로 들어가지 않는 공만 써요."
    ],
    "related": [],
    "sources": [
     "hse-6-12",
     "tres-3-8",
+    "wirral-asq",
     "tres-9-12",
     "nhs-safety"
    ],
@@ -2274,7 +2394,7 @@
    "review": "approved",
    "beforeStart": "물이 뜨겁지 않은지 먼저 확인하고, 목욕이 끝날 때까지 한순간도 곁을 떠나지 않아요.",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "HSE 6~12개월(6개월~): 목욕하며 그릇으로 붓고 젓기 / Tresillian 3~8개월(7개월~): 7~8개월: 얕은 통에서 물놀이(계속 지켜보기) / Tresillian 9~12개월(9개월~): 컵·스펀지로 목욕 놀이 / NHS 안전(안전): 5cm 깊이에서도 물에 빠질 수 있음",
+   "ageBasisNote": "HSE 6~12개월(6개월~): 목욕하며 그릇으로 붓고 젓기 / Tresillian 3~8개월(7개월~): 7~8개월: 얕은 통에서 물놀이(계속 지켜보기) / Tresillian 9~12개월(9개월~): 컵·스펀지로 목욕 놀이 / NHS 안전(안전): 5cm 깊이에서도 물에 빠질 수 있음 / 위럴 NHS(8개월~): 8~12개월: 물에 뜨는 공으로 목욕 놀이",
    "reviewReason": ""
   },
   {
@@ -2282,7 +2402,7 @@
    "kind": "play",
    "title": "쿠션 산 넘기",
    "minMonths": 7,
-   "maxMonths": 12,
+   "maxMonths": 17,
    "areas": [
     "gross",
     "cognitive"
@@ -2302,7 +2422,7 @@
      "text": "쿠션 건너편에 좋아하는 장난감을 놓아요."
     },
     {
-     "text": "아이가 기어서 넘는 동안 바로 옆에서 받쳐 줘요."
+     "text": "아이가 기거나 걸어서 넘는 동안 바로 옆에서 받쳐 줘요."
     }
    ],
    "benefits": [
@@ -2323,13 +2443,14 @@
    "sources": [
     "hu5-play",
     "nhs-moves",
-    "tres-9-12"
+    "tres-9-12",
+    "wirral-asq"
    ],
    "icon": "move",
    "image": "play_cushion-climb",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "NHS Under 5s(6개월~): 6~12개월: 쿠션과 상자로 작은 장애물 길 만들기 / NHS 몸 놀이(7개월~): 7~10개월 무렵: 기어 다닐 안전한 공간 / Tresillian 9~12개월(9개월~): 장난감을 조금 멀리 놓고 기어가기",
+   "ageBasisNote": "NHS Under 5s(6개월~): 6~12개월: 쿠션과 상자로 작은 장애물 길 만들기 / NHS 몸 놀이(7개월~): 7~10개월 무렵: 기어 다닐 안전한 공간 / Tresillian 9~12개월(9개월~): 장난감을 조금 멀리 놓고 기어가기 / 위럴 NHS(12개월~): 12~16개월: 상자와 가구로 만든 길을 오르고 넘기(가구는 빼고 낮은 쿠션만 씀) · BABYS 응용: 7~11개월은 지금 근거 그대로. 걸어서 넘는다는 말만 더함. 두 자료 사이는 BABYS 범위",
    "reviewReason": ""
   },
   {
@@ -2440,7 +2561,7 @@
    "kind": "play",
    "title": "상자 입에 쏙",
    "minMonths": 12,
-   "maxMonths": 18,
+   "maxMonths": 25,
    "areas": [
     "fine",
     "cognitive"
@@ -2451,6 +2572,7 @@
    "materials": [
     "빈 상자",
     "두꺼운 종이",
+    "다 쓴 봉투(20개월 무렵부터)",
     "가위(보호자용)"
    ],
    "steps": [
@@ -2480,17 +2602,19 @@
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
     "구멍은 손이 끼지 않게 크게 내고, 종이가 젖거나 뜯어지면 버려요.",
-    "가위는 보호자만 쓰고 바로 치워요."
+    "가위는 보호자만 쓰고 바로 치워요.",
+    "비닐 창이나 철심이 있는 봉투는 쓰지 않아요."
    ],
    "related": [],
    "sources": [
-    "alaska-0-3"
+    "alaska-0-3",
+    "wirral-asq"
    ],
    "icon": "block",
    "image": "play_box-mouth",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "알래스카주(12개월~): 12~18개월: 상자에 그린 입에 두꺼운 종이 넣기",
+   "ageBasisNote": "알래스카주(12개월~): 12~18개월: 상자에 그린 입에 두꺼운 종이 넣기 / 위럴 NHS(20개월~): 20~24개월: 상자 구멍에 카드나 봉투 넣기 · BABYS 응용: 19개월은 BABYS 범위",
    "reviewReason": ""
   },
   {
@@ -2709,7 +2833,7 @@
    "id": "doll-feed",
    "kind": "play",
    "title": "인형 밥 먹이기",
-   "minMonths": 18,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "social",
@@ -2728,7 +2852,10 @@
      "text": "인형과 숟가락, 그릇을 준비해요."
     },
     {
-     "text": "“인형이 배고프대” 하며 빈 숟가락으로 먹이는 흉내를 보여 줘요."
+     "text": "보호자가 먼저 “배고프대” 하며 빈 숟가락으로 먹이는 흉내를 보여 줘요."
+    },
+    {
+     "text": "숟가락을 곁에 두고 아이가 마음대로 따라 하게 기다려요."
     },
     {
      "text": "아이가 먹여 주면 “냠냠” 소리로 대답해요."
@@ -2744,11 +2871,16 @@
      "text": "상상으로 밥을 만들어요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "떨어질 수 있는 단추나 눈알 장식이 있는 인형은 쓰지 않아요.",
+    "숟가락을 입에 물고 움직이지 않게 살펴요."
+   ],
    "related": [
     "doll"
    ],
    "sources": [
+    "wirral-asq",
     "cdc-15m",
     "cdc-18m"
    ],
@@ -2756,7 +2888,7 @@
    "image": "play_doll-feed",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 18개월(18개월~): 숟가락으로 봉제 인형 먹이는 흉내 / CDC 15개월(15개월~): 인형과 흉내 대화",
+   "ageBasisNote": "CDC 18개월(18개월~): 숟가락으로 봉제 인형 먹이는 흉내 / CDC 15개월(15개월~): 인형과 흉내 대화 / 위럴 NHS(12개월~): 12~16개월: 인형이 먹고 자는 모습 보여 주기, 16~20개월: 인형도 먹고 자게 하기",
    "reviewReason": ""
   },
   {
@@ -2823,11 +2955,12 @@
    "prep": "toy",
    "minutes": 10,
    "materials": [
-    "큰 조각 퍼즐"
+    "큰 조각 퍼즐이나 그림을 붙인 두꺼운 종이",
+    "가위(보호자용)"
    ],
    "steps": [
     {
-     "text": "잡기 쉬운 큰 조각 퍼즐을 준비해요."
+     "text": "잡기 쉬운 큰 조각 퍼즐이나 크게 자른 그림 종이를 준비해요."
     },
     {
      "text": "조각 하나를 빼서 아이가 만져 보게 해요."
@@ -2852,28 +2985,32 @@
    ],
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
-    "떨어질 수 있는 작은 손잡이가 달린 퍼즐은 쓰지 않아요."
+    "떨어질 수 있는 작은 손잡이가 달린 퍼즐은 쓰지 않아요.",
+    "종이 조각은 입에 들어가지 않게 크게 자르고, 젖거나 뜯어지면 버려요.",
+    "가위는 보호자만 쓰고 바로 치워요."
    ],
    "related": [
     "puzzle-toy"
    ],
    "sources": [
     "derby-play",
+    "alaska-0-3",
     "cdc-2y",
+    "wirral-asq",
     "aap-safe-toys"
    ],
    "icon": "block",
    "image": "play_puzzle",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "더비셔 NHS 놀이(12개월~): 1~2세: 퍼즐·모양 맞추기(1세는 손잡이 달린 모양이 필요할 수 있음) / CDC 2세(24개월~): 모양·색·동물 퍼즐 · BABYS 응용: 큰 조각을 만져 보는 단계는 BABYS 응용",
+   "ageBasisNote": "더비셔 NHS 놀이(12개월~): 1~2세: 퍼즐·모양 맞추기(1세는 손잡이 달린 모양이 필요할 수 있음) / CDC 2세(24개월~): 모양·색·동물 퍼즐 / 알래스카주(18개월~): 18~24개월: 두꺼운 종이에 그림을 붙여 퍼즐 만들기(31쪽) / 위럴 NHS(30개월~): 30~36개월: 사람 그림을 세 조각으로 잘라 맞추기 · BABYS 응용: 큰 조각을 만져 보는 단계는 BABYS 응용",
    "reviewReason": ""
   },
   {
    "id": "scribble",
    "kind": "play",
    "title": "크레용 끼적이기",
-   "minMonths": 15,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "fine",
@@ -2884,11 +3021,12 @@
    "minutes": 10,
    "materials": [
     "큰 종이",
-    "굵은 크레용"
+    "굵은 크레용",
+    "플라스틱 컵(30개월 무렵부터)"
    ],
    "steps": [
     {
-     "text": "큰 종이를 바닥이나 탁자에 붙여요."
+     "text": "큰 종이를 바닥이나 탁자, 벽에 붙여요."
     },
     {
      "text": "굵은 크레용을 건네고 종이 위에 자유롭게 흔적을 남겨요."
@@ -2897,8 +3035,8 @@
      "text": "아이가 그은 선을 “쭉쭉 그었네” 하고 말해 줘요."
     },
     {
-     "text": "30개월 무렵부터 선이나 동그라미를 따라 그려 봐요.",
-     "optional": true
+     "optional": true,
+     "text": "30개월 무렵부터 선이나 동그라미, 컵 테두리를 따라 그려 봐요."
     }
    ],
    "benefits": [
@@ -2921,7 +3059,9 @@
    ],
    "sources": [
     "leeds-toddler",
+    "wirral-asq",
     "nhs-play",
+    "alaska-0-3",
     "cdc-30m",
     "cdc-2y"
    ],
@@ -2929,14 +3069,14 @@
    "image": "play_scribble",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "리즈 NHS(12개월~): 1~2세: 종이를 붙이고 굵은 크레용으로 끼적이기 / NHS 놀이(18개월~): 18개월부터: 크레용으로 그리기 / CDC 30개월(30개월~): 크레용으로 선과 원 따라 그리기",
+   "ageBasisNote": "리즈 NHS(12개월~): 1~2세: 종이를 붙이고 굵은 크레용으로 끼적이기 / NHS 놀이(18개월~): 18개월부터: 크레용으로 그리기 / CDC 30개월(30개월~): 크레용으로 선과 원 따라 그리기 / 위럴 NHS(12개월~): 12~16개월: 큰 크레용으로 끼적이기 보여 주기, 30~36개월: 컵이나 손을 대고 따라 그리기 / 알래스카주(18개월~): 18~24개월: 벽이나 낮은 상에 종이 붙이고 끼적이기(27쪽) · BABYS 응용: 12~17개월에 벽을 쓰는 것은 BABYS 범위",
    "reviewReason": ""
   },
   {
    "id": "pick-up",
    "kind": "play",
    "title": "바구니에 쏙",
-   "minMonths": 15,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "gross",
@@ -2970,16 +3110,20 @@
      "text": "넣을 곳을 찾아봐요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가지 않는 크기의 장난감을 써요."
+   ],
    "related": [],
    "sources": [
+    "wirral-asq",
     "cdc-15m"
    ],
    "icon": "move",
    "image": "play_pick-up",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 15개월(15개월~): 장난감 치우며 노래·집안일 돕기 · BABYS 응용: 바구니에 한 개씩 넣는 방식은 BABYS 응용",
+   "ageBasisNote": "CDC 15개월(15개월~): 장난감 치우며 노래·집안일 돕기 / 위럴 NHS(12개월~): 12~16개월: 치우기 돕기, 휴지통에 넣기 · BABYS 응용: 바구니에 한 개씩 넣는 방식은 BABYS 응용",
    "reviewReason": ""
   },
   {
@@ -3047,7 +3191,7 @@
    "id": "sand-play",
    "kind": "play",
    "title": "모래 놀이",
-   "minMonths": 24,
+   "minMonths": 20,
    "maxMonths": 37,
    "areas": [
     "sensory",
@@ -3062,7 +3206,7 @@
    ],
    "steps": [
     {
-     "text": "놀이터 모래밭에 삽과 그릇을 가져가요."
+     "text": "깨끗한 모래밭에 삽과 그릇을 가져가요."
     },
     {
      "text": "모래를 담고 쏟고 두드려 봐요."
@@ -3083,10 +3227,12 @@
    ],
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
-    "모래를 입에 넣거나 눈에 뿌리지 않도록 살펴요."
+    "모래를 입에 넣거나 눈에 뿌리지 않도록 살펴요.",
+    "모래에 쓰레기나 날카로운 것, 동물 배설물이 없는지 먼저 살펴요."
    ],
    "related": [],
    "sources": [
+    "wirral-asq",
     "cdc-2y",
     "aap-toddler-play"
    ],
@@ -3094,7 +3240,7 @@
    "image": "play_sand-play",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 2세(24개월~): 모래놀이터에서 통·숟가락으로 담고 쏟기",
+   "ageBasisNote": "CDC 2세(24개월~): 모래놀이터에서 통·숟가락으로 담고 쏟기 / 위럴 NHS(20개월~): 20~24개월: 모래밭에서 그릇과 삽으로 놀기",
    "reviewReason": ""
   },
   {
@@ -3120,6 +3266,10 @@
     },
     {
      "text": "아이가 가리키는 것도 이름을 말해 줘요."
+    },
+    {
+     "text": "24개월 무렵부터 손을 잡고 보도블록 금을 넘어 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -3134,26 +3284,28 @@
    ],
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
-    "차가 다니는 길에서는 손을 잡아요."
+    "차가 다니는 길에서는 손을 잡아요.",
+    "금을 넘는 놀이는 차가 다니지 않는 곳에서만 해요."
    ],
    "related": [],
    "sources": [
     "cdc-6m",
     "cdc-2y",
+    "wirral-asq",
     "aap-toddler-active"
    ],
    "icon": "move",
    "image": "play_walk-name",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 6개월(6개월~): 산책하며 새로운 것 이름 말해 주기 / CDC 2세(24개월~): 공원·산책으로 새 장소 탐색",
+   "ageBasisNote": "CDC 6개월(6개월~): 산책하며 새로운 것 이름 말해 주기 / CDC 2세(24개월~): 공원·산책으로 새 장소 탐색 / 위럴 NHS(24개월~): 24~30개월: 산책하며 보도블록 금 뛰어넘기",
    "reviewReason": ""
   },
   {
    "id": "finger-paint",
    "kind": "play",
    "title": "손가락 물감 놀이",
-   "minMonths": 18,
+   "minMonths": 24,
    "maxMonths": 37,
    "areas": [
     "creative",
@@ -3163,7 +3315,7 @@
    "prep": "toy",
    "minutes": 15,
    "materials": [
-    "유아용 손가락 물감",
+    "아이 월령에 쓸 수 있는 유아용 손가락 물감",
     "큰 종이",
     "헌 옷"
    ],
@@ -3204,6 +3356,7 @@
    "icon": "art",
    "image": "play_finger-paint",
    "review": "approved",
+   "beforeStart": "아이 월령에 맞는 손가락 물감만 써요. 맞는 제품이 없으면 이 놀이는 하지 않아요.",
    "ageBasis": "근거 있음",
    "ageBasisNote": "알래스카주(18개월~): 18~24개월: 종이에 손가락 물감 문지르기, 끝나면 손 씻기 / 유니세프 21가지(24개월~): 그림·손가락 물감",
    "reviewReason": ""
@@ -3267,7 +3420,7 @@
    "id": "sock-puppet",
    "kind": "play",
    "title": "양말 인형 놀이",
-   "minMonths": 18,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "language",
@@ -3277,12 +3430,12 @@
    "prep": "household",
    "minutes": 10,
    "materials": [
-    "깨끗한 헌 양말",
+    "깨끗한 헌 양말이나 작은 종이봉투",
     "사인펜(보호자용)"
    ],
    "steps": [
     {
-     "text": "보호자가 헌 양말에 사인펜으로 얼굴을 그려요."
+     "text": "보호자가 양말이나 종이봉투에 사인펜으로 얼굴을 그려요."
     },
     {
      "text": "손에 끼우고 “안녕!” 하며 말을 걸어요."
@@ -3302,17 +3455,21 @@
     }
    ],
    "cautions": [
-    "떨어질 수 있는 단추나 눈알 장식은 붙이지 않아요."
+    "떨어질 수 있는 단추나 눈알 장식은 붙이지 않아요.",
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "손에만 끼우고, 입에 넣거나 머리에 쓰지 않게 살펴요."
    ],
    "related": [],
    "sources": [
-    "nhs-play"
+    "wirral-asq",
+    "nhs-play",
+    "alaska-0-3"
    ],
    "icon": "pretend",
    "image": "play_sock-puppet",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "NHS 놀이(18개월~): 양말로 손 인형 만들기",
+   "ageBasisNote": "NHS 놀이(18개월~): 양말로 손 인형 만들기 / 위럴 NHS(12개월~): 12~16개월: 양말이나 종이봉투 인형으로 말 걸기 / 알래스카주(24개월~): 24~30개월: 종이봉투 인형(34쪽) · BABYS 응용: 17개월은 BABYS 범위",
    "reviewReason": ""
   },
   {
@@ -3370,7 +3527,7 @@
    "id": "music-move",
    "kind": "play",
    "title": "음악 따라 움직이기",
-   "minMonths": 24,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "gross",
@@ -3385,10 +3542,14 @@
      "text": "아이가 좋아하는 음악을 틀어요."
     },
     {
-     "text": "음악에 맞춰 함께 춤추고 움직여요."
+     "text": "손을 잡거나 마주 보고 음악에 맞춰 함께 움직여요."
     },
     {
      "text": "빠른 음악, 느린 음악으로 바꿔 봐요."
+    },
+    {
+     "text": "18개월 무렵부터 음악이 멈추면 함께 멈춰 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -3401,12 +3562,16 @@
      "text": "자기만의 동작을 만들어요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "미끄럽지 않은 바닥에서 해요."
+   ],
    "related": [
     "instrument"
    ],
    "sources": [
+    "wirral-asq",
     "cdc-15m",
+    "harvard-18-36",
     "cdc-4y",
     "aap-toddler-active"
    ],
@@ -3414,14 +3579,14 @@
    "image": "play_music-move",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 15개월(15개월~): 노래 틀고 함께 춤추기 / CDC 4세(48개월~): 노래에 맞춰 춤추며 동작 따라 하기",
+   "ageBasisNote": "CDC 15개월(15개월~): 노래 틀고 함께 춤추기 / CDC 4세(48개월~): 노래에 맞춰 춤추며 동작 따라 하기 / 위럴 NHS(12개월~): 12~16개월: 손을 잡고 음악에 맞춰 춤추기 / 하버드 18~36개월(18개월~): 18~36개월: 음악이 멈추면 멈추는 놀이(완전히 멈추기를 기대하지는 말라고 적음) · BABYS 응용: 17개월은 이미 있는 CDC 15개월 근거",
    "reviewReason": ""
   },
   {
    "id": "match-count",
    "kind": "play",
    "title": "양말 짝 찾기",
-   "minMonths": 24,
+   "minMonths": 20,
    "maxMonths": 37,
    "areas": [
     "cognitive",
@@ -3431,14 +3596,19 @@
    "prep": "household",
    "minutes": 10,
    "materials": [
-    "양말 몇 켤레"
+    "양말 두세 켤레",
+    "신발이나 장갑 한 켤레(있으면)"
    ],
    "steps": [
     {
-     "text": "색이나 무늬가 다른 양말 몇 켤레를 섞어 놓아요."
+     "text": "색이나 무늬가 다른 양말 두세 켤레를 섞어 놓아요."
     },
     {
      "text": "같은 양말끼리 한 쌍씩 찾아봐요."
+    },
+    {
+     "text": "신발이나 장갑도 한 짝을 들고 똑같은 짝을 찾아봐요.",
+     "optional": true
     },
     {
      "text": "36개월 무렵부터 찾은 쌍을 함께 세어 봐요.",
@@ -3455,17 +3625,20 @@
      "text": "“같다”, “하나 둘” 같은 말을 들어요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요."
+   ],
    "related": [],
    "sources": [
     "leeds-toddler",
+    "wirral-asq",
     "cdc-3y"
    ],
    "icon": "block",
    "image": "play_match-count",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "리즈 NHS(12개월~): 1~2세: 양말 나누기 / CDC 3세(36개월~): 짝 맞추기·물건으로 수 세기 · BABYS 응용: 짝 찾기는 나누기를 응용한 것",
+   "ageBasisNote": "리즈 NHS(12개월~): 1~2세: 양말 나누기 / CDC 3세(36개월~): 짝 맞추기·물건으로 수 세기 / 위럴 NHS(20개월~): 20~24개월: 양말·숟가락·신발·장갑에서 같은 것 찾기 · BABYS 응용: 짝 찾기는 나누기를 응용한 것",
    "reviewReason": ""
   },
   {
@@ -3482,7 +3655,9 @@
    "prep": "toy",
    "minutes": 20,
    "materials": [
-    "유아용 점토"
+    "아이 월령에 쓸 수 있는 유아용 점토",
+    "플라스틱 밀대(있으면)",
+    "큰 모양틀(36개월 무렵부터)"
    ],
    "steps": [
     {
@@ -3490,6 +3665,10 @@
     },
     {
      "text": "손바닥으로 누르고 굴려 봐요."
+    },
+    {
+     "text": "플라스틱 밀대로 밀고, 36개월 무렵부터 큰 모양틀로도 찍어 봐요.",
+     "optional": true
     },
     {
      "text": "다 놀고 나면 손을 씻어요."
@@ -3507,19 +3686,23 @@
    ],
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
-    "사용 연령이 맞는 제품만 쓰고, 입에 넣으려 하면 그만해요."
+    "사용 연령이 맞는 제품만 쓰고, 입에 넣으려 하면 그만해요.",
+    "밀대와 모양틀도 제품에 표시된 사용 연령을 먼저 따라요.",
+    "작은 부품이 있거나 입에 들어가는 크기는 쓰지 않아요."
    ],
    "related": [],
    "sources": [
     "leeds-toddler",
+    "wirral-asq",
     "cdc-3y",
     "aap-safe-toys"
    ],
    "icon": "art",
    "image": "play_clay",
    "review": "approved",
+   "beforeStart": "아이 월령에 맞는 점토만 써요. 맞는 제품이 없으면 이 놀이는 하지 않아요.",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "리즈 NHS(24개월~): 2~3세: 점토를 밀고 누르기 / CDC 3세(36개월~): 점토로 손 힘 쓰기",
+   "ageBasisNote": "리즈 NHS(24개월~): 2~3세: 점토를 밀고 누르기 / CDC 3세(36개월~): 점토로 손 힘 쓰기 / 위럴 NHS(24개월~): 24~30개월: 작은 밀대와 큰 모양틀로 점토 놀이",
    "reviewReason": ""
   },
   {
@@ -3537,11 +3720,12 @@
    "minutes": 20,
    "materials": [
     "큰 장난감",
+    "씻어 말린 빈 상자",
     "바구니"
    ],
    "steps": [
     {
-     "text": "과일 모형 같은 큰 장난감을 바구니에 담아요."
+     "text": "큰 장난감과 씻어 말린 빈 상자를 바구니에 담아요."
     },
     {
      "text": "보호자가 가게 주인이 되어 “어서 오세요” 하고 말해 보여요."
@@ -3564,27 +3748,30 @@
      "text": "부탁하고 대답하는 말을 들어요."
     }
    ],
-   "cautions": [],
+   "cautions": [
+    "빈 상자는 비닐과 철심을 떼고 써요."
+   ],
    "related": [
     "doll",
     "kitchen-set"
    ],
    "sources": [
     "leeds-toddler",
-    "cdc-30m"
+    "cdc-30m",
+    "wirral-asq"
    ],
    "icon": "pretend",
    "image": "play_market-play",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "리즈 NHS(24개월~): 2~3세: 작은 가게 놀이 같은 흉내 놀이 / CDC 30개월(30개월~): 주방 놀이·흉내 놀이 · BABYS 응용: 시장 설정은 흉내 놀이를 응용한 것",
+   "ageBasisNote": "리즈 NHS(24개월~): 2~3세: 작은 가게 놀이 같은 흉내 놀이 / CDC 30개월(30개월~): 주방 놀이·흉내 놀이 / 위럴 NHS(30개월~): 30~36개월: 빈 상자로 가게 꾸미기 · BABYS 응용: 시장 설정은 흉내 놀이를 응용한 것. 24~29개월에 빈 상자를 쓰는 것은 BABYS 범위",
    "reviewReason": ""
   },
   {
    "id": "follow-leader",
    "kind": "play",
    "title": "대장 따라 걷기",
-   "minMonths": 30,
+   "minMonths": 24,
    "maxMonths": 37,
    "areas": [
     "gross",
@@ -3622,13 +3809,14 @@
    ],
    "related": [],
    "sources": [
+    "wirral-asq",
     "cdc-30m"
    ],
    "icon": "move",
    "image": "play_follow-leader",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 30개월(30개월~): 대장 따라 하기(돌기·까치발)",
+   "ageBasisNote": "CDC 30개월(30개월~): 대장 따라 하기(돌기·까치발) / 위럴 NHS(24개월~): 24~30개월: 까치발과 큰 걸음으로 대장 따라 하기",
    "reviewReason": ""
   },
   {
@@ -3656,6 +3844,10 @@
     },
     {
      "text": "아이가 말한 내용을 이어 이야기를 만들어요."
+    },
+    {
+     "text": "아는 이야기는 한 낱말을 비워 두고 기다려 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -3674,13 +3866,14 @@
    ],
    "sources": [
     "cdc-30m",
+    "wirral-asq",
     "cdc-3y"
    ],
    "icon": "book",
    "image": "play_story-make",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "CDC 30개월(30개월~): 책 보며 누가·무엇·어디 질문 / CDC 3세(36개월~): 책 보며 다음 장면 묻기",
+   "ageBasisNote": "CDC 30개월(30개월~): 책 보며 누가·무엇·어디 질문 / CDC 3세(36개월~): 책 보며 다음 장면 묻기 / 위럴 NHS(30개월~): 30~36개월: 읽다가 한 낱말을 비워 두고 채우게 하기",
    "reviewReason": ""
   },
   {
@@ -3724,7 +3917,8 @@
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
     "떼어 낸 뒷지와 떨어진 조각은 바로 치워요.",
-    "제품에 표시된 사용 연령을 먼저 확인해요."
+    "제품에 표시된 사용 연령을 먼저 확인해요.",
+    "스티커를 입에 넣지 않게 살펴요."
    ],
    "related": [],
    "sources": [
@@ -3805,7 +3999,8 @@
    "prep": "household",
    "minutes": 10,
    "materials": [
-    "짧고 넓은 큰 상자"
+    "짧고 넓은 큰 상자",
+    "낮은 쿠션(24개월 무렵부터)"
    ],
    "steps": [
     {
@@ -3816,6 +4011,10 @@
     },
     {
      "text": "아이가 나오면 반겨 줘요."
+    },
+    {
+     "text": "24개월 무렵부터 낮은 쿠션을 이어 길을 만들어 봐요.",
+     "optional": true
     }
    ],
    "benefits": [
@@ -3830,12 +4029,16 @@
    ],
    "cautions": [
     "보호자가 곁에서 지켜보는 가운데 해요.",
-    "상자가 무너지거나 몸이 끼일 것 같으면 하지 않아요."
+    "상자가 무너지거나 몸이 끼일 것 같으면 하지 않아요.",
+    "의자처럼 넘어질 수 있는 것은 쓰지 않아요."
    ],
-   "related": [],
+   "related": [
+    "tunnel-toy"
+   ],
    "sources": [
     "nsw-buraay",
     "leeds-toddler",
+    "wirral-asq",
     "cdc-30m",
     "aap-toddler-active"
    ],
@@ -3843,7 +4046,7 @@
    "image": "play_tunnel",
    "review": "approved",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "호주 뉴사우스웨일스주 정부(DCJ)(9개월~): 9~18개월: 기고 올라서며 밀고 당기고 두드려 물건을 알아가는 시기, 종이 상자·냄비 같은 생활용품으로 놀 수 있음 / 리즈 NHS(24개월~): 2~3세: 베개·상자로 장애물 길을 만들어 기어가기 / CDC 30개월(30개월~): 큰 상자로 흉내 놀이 · BABYS 응용: NSW 9~18개월 쪽에 기어 다니기·종이 상자 놀이가 있고, 상자 터널 통과는 BABYS 응용(터널 표현은 없음)",
+   "ageBasisNote": "호주 뉴사우스웨일스주 정부(DCJ)(9개월~): 9~18개월: 기고 올라서며 밀고 당기고 두드려 물건을 알아가는 시기, 종이 상자·냄비 같은 생활용품으로 놀 수 있음 / 리즈 NHS(24개월~): 2~3세: 베개·상자로 장애물 길을 만들어 기어가기 / CDC 30개월(30개월~): 큰 상자로 흉내 놀이 / 위럴 NHS(24개월~): 24~30개월: 쿠션과 큰 상자로 길 만들기 · BABYS 응용: NSW 9~18개월 쪽에 기어 다니기·종이 상자 놀이가 있고, 상자 터널 통과는 BABYS 응용(터널 표현은 없음)",
    "reviewReason": ""
   },
   {
@@ -3902,7 +4105,7 @@
    "id": "water-paint",
    "kind": "play",
    "title": "물로 그림 그리기",
-   "minMonths": 24,
+   "minMonths": 20,
    "maxMonths": 37,
    "areas": [
     "creative",
@@ -3942,6 +4145,7 @@
    ],
    "related": [],
    "sources": [
+    "wirral-asq",
     "ztt-24-36"
    ],
    "icon": "art",
@@ -3949,7 +4153,7 @@
    "review": "approved",
    "beforeStart": "보호자가 팔을 뻗어 바로 잡을 수 있는 거리에서 끝까지 지켜봐요. 놀이가 끝나면 물을 바로 버려요.",
    "ageBasis": "근거 있음",
-   "ageBasisNote": "ZTT 24~36개월(24개월~): 붓과 물로 바깥에 그리기(끝나면 물 버리기)",
+   "ageBasisNote": "ZTT 24~36개월(24개월~): 붓과 물로 바깥에 그리기(끝나면 물 버리기) / 위럴 NHS(20개월~): 20~24개월: 큰 붓과 물로 바깥벽 칠하기",
    "reviewReason": ""
   },
   {
@@ -4062,6 +4266,1132 @@
    "reviewReason": ""
   },
   {
+   "id": "baby-massage",
+   "kind": "play",
+   "title": "살살 쓸어 주기",
+   "minMonths": 0,
+   "maxMonths": 6,
+   "areas": [
+    "emotional",
+    "sensory"
+   ],
+   "place": "indoor",
+   "prep": "none",
+   "minutes": 5,
+   "materials": [],
+   "steps": [
+    {
+     "text": "아이가 깨어 있고 편안할 때 바닥에 눕히거나 품에 안아요."
+    },
+    {
+     "text": "손을 따뜻하게 하고 다리를 위에서 아래로 살살 쓸어요."
+    },
+    {
+     "text": "팔도 어깨에서 손목 쪽으로 쓸며 “팔이네” 하고 말해요."
+    },
+    {
+     "text": "고개를 돌리거나 칭얼대면 멈추고 안아 줘요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "emotional",
+     "text": "보호자의 손길을 느끼며 눈을 맞춰요."
+    },
+    {
+     "area": "sensory",
+     "text": "팔과 다리에 닿는 느낌을 만나요."
+    }
+   ],
+   "cautions": [
+    "기저귀 갈이대처럼 높은 곳에서는 하지 않고, 한 손은 늘 아이 몸에 두어요.",
+    "오일 없이 해요. 배꼽이 아물기 전에는 배꼽 둘레를 만지지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "pbb-massage",
+    "unicef-ccd"
+   ],
+   "icon": "sensory",
+   "image": "play_baby-massage",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "호주 PBB(0개월~): 태어난 직후부터 할 수 있음, 갈이대에 혼자 두지 않기 / 유니세프 상담 카드(0개월~): 6개월 미만: 살살 쓰다듬기 · BABYS 응용: 오일 없이 짧게 쓸어 주는 방식은 BABYS가 정함",
+   "reviewReason": ""
+  },
+  {
+   "id": "family-photo",
+   "kind": "play",
+   "title": "가족사진 보며 이야기하기",
+   "minMonths": 12,
+   "maxMonths": 37,
+   "areas": [
+    "emotional",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "가족사진 몇 장",
+    "사진첩"
+   ],
+   "steps": [
+    {
+     "text": "사진첩에 가족사진을 몇 장 넣어요."
+    },
+    {
+     "text": "아이를 안고 한 장씩 펼쳐요."
+    },
+    {
+     "text": "“할머니네”, “누가 웃고 있지?” 하고 말해요."
+    },
+    {
+     "text": "아이가 가리키면 그 사람 이야기를 들려줘요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "emotional",
+     "text": "낯익은 얼굴을 보며 이야기를 나눠요."
+    },
+    {
+     "area": "language",
+     "text": "가족의 이름과 호칭을 들어요."
+    }
+   ],
+   "cautions": [
+    "자석이나 집게가 달린 사진 틀은 쓰지 않아요.",
+    "낱장 사진은 입에 넣거나 모서리에 긁히지 않게 살펴요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "alaska-0-3",
+    "wirral-asq",
+    "nhs-safety"
+   ],
+   "icon": "book",
+   "image": "play_family-photo",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "알래스카주(12개월~): 12~18개월: 사진을 넣은 나만의 낱말책 / 위럴 NHS(16개월~): 16~24개월: 가족 사진첩과 예전 사진 보며 이야기하기 / NHS 안전(안전): 작은 물건과 자석은 손이 닿지 않게 두기 · BABYS 응용: 25개월 이후는 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "lid-open",
+   "kind": "play",
+   "title": "뚜껑 열고 닫기",
+   "minMonths": 12,
+   "maxMonths": 31,
+   "areas": [
+    "fine",
+    "cognitive"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "큰 플라스틱 통 두세 개",
+    "통에 맞는 큰 뚜껑"
+   ],
+   "steps": [
+    {
+     "text": "비우고 씻은 큰 통과 뚜껑을 준비해요."
+    },
+    {
+     "text": "살짝 얹은 뚜껑을 열어 보여 줘요."
+    },
+    {
+     "text": "아이가 당겨 열면 “열렸네!” 하고 말해요."
+    },
+    {
+     "text": "20개월 무렵부터 돌려 여는 뚜껑도 함께 해 봐요.",
+     "optional": true
+    }
+   ],
+   "benefits": [
+    {
+     "area": "fine",
+     "text": "손으로 당기고 돌려 열어 봐요."
+    },
+    {
+     "area": "cognitive",
+     "text": "통에 맞는 뚜껑을 찾아봐요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가는 병뚜껑은 쓰지 않아요.",
+    "약통·세제통과 유리병은 쓰지 않아요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "alaska-0-3",
+    "wirral-asq",
+    "aap-choking",
+    "nhs-safety"
+   ],
+   "icon": "block",
+   "image": "play_lid-open",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "알래스카주(12개월~): 12~18개월: 통 뚜껑을 떼고 다시 닫기 / 위럴 NHS(12개월~): 12~16개월: 뚜껑 있는 통 열기, 20~24개월: 눌러 닫거나 돌리는 뚜껑 / 미국소아과학회(AAP) HealthyChildren.org(안전): 작은 물건은 목에 걸릴 수 있음 / NHS 안전(안전): 작은 물건을 손이 닿지 않게 두기 · BABYS 응용: 19개월과 25개월 이후는 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "cup-find",
+   "kind": "play",
+   "title": "어느 컵에 있을까?",
+   "minMonths": 12,
+   "maxMonths": 31,
+   "areas": [
+    "cognitive",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 5,
+   "materials": [
+    "속이 안 보이는 큰 플라스틱 컵이나 그릇 두 개",
+    "컵에 들어가는 큰 장난감"
+   ],
+   "steps": [
+    {
+     "text": "컵 두 개를 엎어 놓아요. 처음에는 모양이 다른 그릇을 써요."
+    },
+    {
+     "text": "아이가 보는 앞에서 한 컵 밑에 장난감을 숨겨요."
+    },
+    {
+     "text": "“어디 갔을까?” 하고 물어요."
+    },
+    {
+     "text": "아이가 컵을 들추면 함께 반겨요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "cognitive",
+     "text": "숨긴 자리를 기억해 찾아봐요."
+    },
+    {
+     "area": "language",
+     "text": "‘여기’, ‘없네’ 같은 말을 들어요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가지 않는 크기의 장난감을 써요.",
+    "간식은 숨기지 않아요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [
+    "stacking-cups"
+   ],
+   "sources": [
+    "alaska-0-3",
+    "wirral-asq",
+    "aap-choking"
+   ],
+   "icon": "hide",
+   "image": "play_cup-find",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "알래스카주(12개월~): 12~18개월: 서로 다른 그릇 두세 개 가운데 하나에 숨기고 찾기 / 위럴 NHS(16개월~): 16~20개월: 똑같은 그릇 두 개로 하기 / 미국소아과학회(AAP) HealthyChildren.org(안전): 작은 물건은 목에 걸릴 수 있음 · BABYS 응용: 21개월 이후는 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "chase-hug",
+   "kind": "play",
+   "title": "잡으러 간다!",
+   "minMonths": 6,
+   "maxMonths": 19,
+   "areas": [
+    "emotional",
+    "gross"
+   ],
+   "place": "indoor",
+   "prep": "none",
+   "minutes": 5,
+   "materials": [],
+   "steps": [
+    {
+     "text": "바닥을 치우고 아이가 움직이기 시작하면 뒤에 엎드려요."
+    },
+    {
+     "text": "“잡으러 간다!” 하며 아주 천천히 기어 따라가요."
+    },
+    {
+     "text": "다가가면 “잡았다!” 하고 꼭 안아 줘요."
+    },
+    {
+     "text": "아이가 웃으며 다시 움직이면 한 번 더 해요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "emotional",
+     "text": "쫓고 안기며 함께 웃어요."
+    },
+    {
+     "area": "gross",
+     "text": "기거나 걸으며 움직여 봐요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "계단·문턱·가구 모서리가 없는 곳에서 해요.",
+    "아이가 고개를 돌리거나 울면 바로 멈추고 안아 줘요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq",
+    "alaska-0-3",
+    "nhs-safety"
+   ],
+   "icon": "move",
+   "image": "play_chase-hug",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(4개월~): 4~8개월: 구르거나 기기 시작하면 쫓아가 안아 주기 / 알래스카주(12개월~): 12~18개월: 굴러가는 공을 함께 쫓아가기 / NHS 안전(안전): 기고 걷기 시작하면 넘어지는 일이 많아짐 · BABYS 응용: 움직이기 시작한 뒤로 하려고 6개월부터로 늦춤. 9~11개월은 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "lap-sit",
+   "kind": "play",
+   "title": "다리 사이에 앉아 놀기",
+   "minMonths": 4,
+   "maxMonths": 9,
+   "areas": [
+    "gross",
+    "social"
+   ],
+   "place": "indoor",
+   "prep": "none",
+   "minutes": 5,
+   "materials": [],
+   "steps": [
+    {
+     "text": "고개를 스스로 가누면 바닥에서 다리 사이에 앉혀 가슴에 기대게 해요."
+    },
+    {
+     "text": "두 손으로 몸통을 감싸 머리와 등이 기울지 않게 받쳐요."
+    },
+    {
+     "text": "“저기 창문이네” 하며 같은 곳을 함께 봐요."
+    },
+    {
+     "text": "고개가 떨어지거나 몸이 기울거나 칭얼대면 바로 안거나 눕혀요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "gross",
+     "text": "보호자에게 기대어 앉아 봐요."
+    },
+    {
+     "area": "social",
+     "text": "같은 곳을 함께 보며 말을 들어요."
+    }
+   ],
+   "cautions": [
+    "소파나 침대가 아닌 바닥에서 해요.",
+    "쿠션이나 의자에 기대어 혼자 앉혀 두지 않아요.",
+    "졸려 하거나 먹은 직후에는 하지 않고, 짧게 하고 쉬어요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq",
+    "aap-movement-4-7",
+    "nhs-safety"
+   ],
+   "icon": "move",
+   "image": "play_lap-sit",
+   "review": "approved",
+   "beforeStart": "고개를 스스로 가눌 수 있을 때만 해요. 놀이하는 동안 아이 몸에서 손을 떼지 않아요.",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(4개월~): 4~8개월: 보호자 다리 사이에 앉히고 필요한 만큼 받쳐 주며 놀기 / AAP 4~7개월(4개월~): 4개월 무렵: 안아 줄 때 머리를 가누기 / NHS 안전(안전): 높은 곳에 혼자 두지 않기 · BABYS 응용: 고개를 가눌 때만 하고 손을 떼지 않는 조건은 BABYS가 더함",
+   "reviewReason": ""
+  },
+  {
+   "id": "face-poke",
+   "kind": "play",
+   "title": "코코코 얼굴 짚기",
+   "minMonths": 8,
+   "maxMonths": 17,
+   "areas": [
+    "language",
+    "social"
+   ],
+   "place": "any",
+   "prep": "none",
+   "minutes": 5,
+   "materials": [],
+   "steps": [
+    {
+     "text": "아이와 마주 앉아 얼굴을 가까이 해요."
+    },
+    {
+     "text": "“코코코, 코!” 하며 보호자 코를 살짝 짚어 보여 줘요."
+    },
+    {
+     "text": "아이 손이 보호자의 코·볼·턱에 닿으면 이름을 말해 줘요."
+    },
+    {
+     "text": "눈은 짚지 않고 깜빡이며 “깜빡깜빡, 눈이네” 하고 말해요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "language",
+     "text": "코, 볼, 턱 같은 말을 들어요."
+    },
+    {
+     "area": "social",
+     "text": "마주 보고 번갈아 짚어요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "보호자 눈도 아이 눈도 손으로 짚지 않아요. 손이 눈 쪽으로 오면 고개를 돌려요.",
+    "콧구멍이나 입 안에 손가락을 넣지 않아요.",
+    "놀이 전에 아이 손톱이 길지 않은지 살펴요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq"
+   ],
+   "icon": "sensory",
+   "image": "play_face-poke",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(8개월~): 8~12개월: 얼굴을 짚게 하고 닿은 곳의 이름 말하기, 12~16개월: 몸 이름 말하기 · BABYS 응용: 눈은 짚지 않고 깜빡이며 말하는 방식은 BABYS가 바꿈",
+   "reviewReason": ""
+  },
+  {
+   "id": "choose-one",
+   "kind": "play",
+   "title": "어느 걸 고를까?",
+   "minMonths": 8,
+   "maxMonths": 31,
+   "areas": [
+    "social",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "toy",
+   "minutes": 5,
+   "materials": [
+    "크기가 큰 장난감 두 개",
+    "양말 두 켤레(24개월 무렵부터)"
+   ],
+   "steps": [
+    {
+     "text": "장난감 두 개를 아이 앞에 나란히 들어 보여 줘요."
+    },
+    {
+     "text": "“어느 게 좋아?” 하고 잠깐 기다려요."
+    },
+    {
+     "text": "아이가 손을 뻗거나 바라보는 쪽을 건네요."
+    },
+    {
+     "text": "24개월 무렵부터 양말도 둘 가운데 고르게 해요.",
+     "optional": true
+    }
+   ],
+   "benefits": [
+    {
+     "area": "social",
+     "text": "좋아하는 것을 손이나 눈으로 알려 줘요."
+    },
+    {
+     "area": "language",
+     "text": "고른 물건의 이름을 들어요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가지 않는 크기로 고르고, 끈이나 고리가 달린 것은 쓰지 않아요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq",
+    "aap-choking"
+   ],
+   "icon": "block",
+   "image": "play_choose-one",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(8개월~): 8~12개월: 장난감 둘을 보여 주고 고르게 하기, 24~30개월: 옷 둘 가운데 고르기 / 미국소아과학회(AAP) HealthyChildren.org(안전): 작은 물건은 목에 걸릴 수 있음 · BABYS 응용: 13~23개월은 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "fetch-it",
+   "kind": "play",
+   "title": "가져다 줄래?",
+   "minMonths": 12,
+   "maxMonths": 31,
+   "areas": [
+    "language",
+    "social"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 5,
+   "materials": [
+    "기저귀·신발·모자처럼 가벼운 물건"
+   ],
+   "steps": [
+    {
+     "text": "아이가 볼 수 있는 가까운 곳에 물건을 하나 놓아요."
+    },
+    {
+     "text": "“기저귀 가져다 줄래?” 하며 물건을 가리켜요."
+    },
+    {
+     "text": "아이가 가져오면 “고마워” 하고 받아요."
+    },
+    {
+     "text": "24개월 무렵부터 “신발이랑 모자”처럼 두 가지를 말해 봐요.",
+     "optional": true
+    }
+   ],
+   "benefits": [
+    {
+     "area": "language",
+     "text": "짧은 부탁을 듣고 움직여 봐요."
+    },
+    {
+     "area": "social",
+     "text": "물건을 건네고 고마움을 나눠요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "뜨겁거나 깨지는 물건, 약과 세제는 부탁하지 않아요.",
+    "계단이 없는 같은 방 안에서 해요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq",
+    "alaska-0-3",
+    "nhs-safety"
+   ],
+   "icon": "move",
+   "image": "play_fetch-it",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(12개월~): 12~16개월: 컵·신발·기저귀 가져오게 하기, 16~20개월: 옷 건네 달라고 하기 / 알래스카주(24개월~): 24~30개월: 한두 가지 부탁 듣기 / NHS 안전(안전): 뜨거운 것과 작은 물건은 손이 닿지 않게 두기 · BABYS 응용: 21~23개월은 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "paper-crumple",
+   "kind": "play",
+   "title": "종이 구기고 찢기",
+   "minMonths": 20,
+   "maxMonths": 37,
+   "areas": [
+    "fine",
+    "sensory"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "인쇄하지 않은 큰 종이",
+    "큰 종이봉투"
+   ],
+   "steps": [
+    {
+     "text": "큰 종이를 한 장 건네고 함께 구겨 봐요."
+    },
+    {
+     "text": "끝을 조금 찢어 두고 양쪽을 잡아 길게 찢어요."
+    },
+    {
+     "text": "구긴 종이를 종이봉투에 담아요."
+    },
+    {
+     "text": "끝나면 조각을 치우고 손을 씻어요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "fine",
+     "text": "두 손으로 구기고 찢어 봐요."
+    },
+    {
+     "area": "sensory",
+     "text": "바스락거리는 소리를 들어요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "신문지와 비닐은 쓰지 않아요.",
+    "종이를 입에 넣지 않게 살피고, 작은 조각은 바로 치워요.",
+    "종이봉투는 머리에 쓰지 않게 하고 끝나면 치워요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq"
+   ],
+   "icon": "sensory",
+   "image": "play_paper-crumple",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(20개월~): 20~24개월: 종이를 찢고 구겨 종이봉투에 채우기, 끝나면 손 씻기 · BABYS 응용: 25개월 이후는 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "hat-dress",
+   "kind": "play",
+   "title": "모자 쓰고 거울 보기",
+   "minMonths": 20,
+   "maxMonths": 37,
+   "areas": [
+    "creative",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "모자 두세 개",
+    "바구니",
+    "깨지지 않는 거울"
+   ],
+   "steps": [
+    {
+     "text": "모자 두세 개를 바구니에 담아 놓아요."
+    },
+    {
+     "text": "하나를 골라 써 보이고 “누구일까?” 하고 물어요."
+    },
+    {
+     "text": "아이도 골라 쓰면 깨지지 않는 거울을 함께 봐요."
+    },
+    {
+     "text": "모자를 바꿔 가며 “소방관이네”처럼 말해 줘요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "creative",
+     "text": "모자를 바꿔 쓰며 흉내 내 봐요."
+    },
+    {
+     "area": "language",
+     "text": "거울을 보며 누구인지 말해 봐요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "턱끈이 달린 모자, 목걸이, 긴 스카프는 쓰지 않아요.",
+    "떨어지려는 단추나 장식이 없는지 살펴요.",
+    "거울은 보호자가 잡고, 깨지거나 금 간 곳이 없는지 먼저 살펴요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq",
+    "nhs-play",
+    "alaska-0-3"
+   ],
+   "icon": "pretend",
+   "image": "play_hat-dress",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(20개월~): 20~24개월: 헌 모자·옷으로 꾸미고 거울 보기 / NHS 놀이(24개월~): 24개월부터: 헌 모자·가방으로 꾸미기 / 알래스카주(30개월~): 30~36개월: 모자·신발로 꾸미기",
+   "reviewReason": ""
+  },
+  {
+   "id": "paint-fold",
+   "kind": "play",
+   "title": "물감 접었다 펴기",
+   "minMonths": 30,
+   "maxMonths": 37,
+   "areas": [
+    "creative",
+    "sensory"
+   ],
+   "place": "indoor",
+   "prep": "toy",
+   "minutes": 10,
+   "materials": [
+    "아이 월령에 쓸 수 있는 유아용 물감",
+    "두꺼운 종이",
+    "헌 옷"
+   ],
+   "steps": [
+    {
+     "text": "헌 옷을 입히고 종이를 반으로 접었다 펴 놓아요."
+    },
+    {
+     "text": "보호자가 한쪽에 물감을 조금 덜어요."
+    },
+    {
+     "text": "다시 접어 손바닥으로 살살 문질러요."
+    },
+    {
+     "text": "펼치며 “무엇처럼 보여?” 하고 물어요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "creative",
+     "text": "접어서 나온 모양을 살펴봐요."
+    },
+    {
+     "area": "sensory",
+     "text": "물감이 퍼지는 모습을 봐요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "물감을 입에 넣거나 눈을 비비지 않는지 살펴요.",
+    "제품에 표시된 사용 연령을 먼저 확인하고, 끝나면 손을 씻어요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "wirral-asq",
+    "alaska-0-3"
+   ],
+   "icon": "art",
+   "image": "play_paint-fold",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(30개월~): 30~36개월: 종이 한쪽에 물감을 떨어뜨리고 접었다 펴 보기 / 알래스카주(안전): 물감을 쓴 뒤 손 씻기, 무독성 재료 쓰기",
+   "reviewReason": ""
+  },
+  {
+   "id": "laundry-sort",
+   "kind": "play",
+   "title": "빨래 나눠 담기",
+   "minMonths": 16,
+   "maxMonths": 37,
+   "areas": [
+    "cognitive",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "마른빨래(양말, 윗옷)",
+    "바구니 두 개"
+   ],
+   "steps": [
+    {
+     "text": "마른빨래에서 양말과 윗옷을 조금 꺼내요."
+    },
+    {
+     "text": "바구니 하나에는 양말, 하나에는 윗옷을 넣어 보여 줘요."
+    },
+    {
+     "text": "“이건 어디로 갈까?” 하고 하나씩 건네요."
+    },
+    {
+     "text": "다 담으면 바구니를 함께 옮겨요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "cognitive",
+     "text": "같은 종류끼리 모아 봐요."
+    },
+    {
+     "area": "language",
+     "text": "옷 이름을 들어요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "끈이나 떨어지려는 단추가 있는 옷은 빼 두어요.",
+    "세제와 빨래집게는 아이 손이 닿지 않는 곳에 두어요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "leeds-toddler",
+    "wirral-asq",
+    "harvard-18-36",
+    "nhs-safety"
+   ],
+   "icon": "block",
+   "image": "play_laundry-sort",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "리즈 NHS(12개월~): 1~2세: 양말 나누기 / 위럴 NHS(16개월~): 16~20개월: 양말은 한 더미, 윗옷은 다른 더미로 나누기 / 하버드 18~36개월(18개월~): 18~36개월: 크기·모양·색으로 나누기 / NHS 안전(안전): 끈과 작은 물건 조심하기 · BABYS 응용: 21개월 이후는 비슷한 활동을 근거로 함",
+   "reviewReason": ""
+  },
+  {
+   "id": "bowling",
+   "kind": "play",
+   "title": "데굴데굴 볼링",
+   "minMonths": 20,
+   "maxMonths": 37,
+   "areas": [
+    "gross",
+    "cognitive"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "플라스틱 컵 서너 개",
+    "크고 부드러운 공이나 둥글게 만 양말"
+   ],
+   "steps": [
+    {
+     "text": "가벼운 플라스틱 컵 서너 개를 나란히 세워요."
+    },
+    {
+     "text": "가까이 앉아 공을 굴려 쓰러뜨려 보여 줘요."
+    },
+    {
+     "text": "아이가 굴리면 “와르르!” 하고 말해요."
+    },
+    {
+     "text": "컵을 함께 다시 세우고 한 번 더 해요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "gross",
+     "text": "공을 굴려 쓰러뜨려 봐요."
+    },
+    {
+     "area": "cognitive",
+     "text": "공이 닿으면 어떻게 되는지 살펴요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가지 않는 크기의 공을 써요.",
+    "유리컵이나 물을 채운 병은 쓰지 않아요.",
+    "공을 쫓다 부딪히지 않게 둘레를 비워요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [
+    "ball",
+    "stacking-cups"
+   ],
+   "sources": [
+    "wirral-asq",
+    "aap-choking"
+   ],
+   "icon": "ball",
+   "image": "play_bowling",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(20개월~): 20~24개월: 플라스틱 컵이나 빈 병을 세우고 공 굴려 쓰러뜨리기 / 미국소아과학회(AAP) HealthyChildren.org(안전): 작은 공은 목에 걸릴 수 있음 · BABYS 응용: 25개월 이후는 비슷한 활동을 근거로 한 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "target-toss",
+   "kind": "play",
+   "title": "양말 공 던져 넣기",
+   "minMonths": 16,
+   "maxMonths": 37,
+   "areas": [
+    "gross",
+    "cognitive"
+   ],
+   "place": "indoor",
+   "prep": "household",
+   "minutes": 10,
+   "materials": [
+    "둥글게 만 양말이나 크고 부드러운 공 서너 개",
+    "큰 바구니"
+   ],
+   "steps": [
+    {
+     "text": "만 양말이나 부드러운 공을 준비하고 아이 앞에 바구니를 놓아요."
+    },
+    {
+     "text": "하나를 던져 넣는 모습을 보여 줘요."
+    },
+    {
+     "text": "아이가 넣거나 던지면 “슝!” 하고 말하고 함께 꺼내요."
+    },
+    {
+     "text": "24개월 무렵부터 한 걸음 떨어져 던지고 함께 세어 봐요.",
+     "optional": true
+    }
+   ],
+   "benefits": [
+    {
+     "area": "gross",
+     "text": "바구니를 보고 던져 봐요."
+    },
+    {
+     "area": "cognitive",
+     "text": "바구니에 들어간 것을 함께 찾아봐요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "입에 통째로 들어가지 않는 크기로 써요.",
+    "양말 속에는 콩이나 구슬을 넣지 않아요.",
+    "깨지는 물건이 없는 쪽으로 던져요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [
+    "ball"
+   ],
+   "sources": [
+    "wirral-asq",
+    "aap-choking"
+   ],
+   "icon": "ball",
+   "image": "play_target-toss",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(16개월~): 16~20개월: 상자나 통에 던져 넣기, 24~30개월: 만 양말로 과녁 맞히기와 세기 / 미국소아과학회(AAP) HealthyChildren.org(안전): 작은 물건은 목에 걸릴 수 있음 · BABYS 응용: 콩 주머니 대신 만 양말을 씀. 21~23개월과 31개월 이후는 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "animal-walk",
+   "kind": "play",
+   "title": "동물처럼 걷기",
+   "minMonths": 15,
+   "maxMonths": 37,
+   "areas": [
+    "gross",
+    "creative"
+   ],
+   "place": "any",
+   "prep": "none",
+   "minutes": 5,
+   "materials": [],
+   "steps": [
+    {
+     "text": "둘레를 치우고 “멍멍!” 하며 네발로 기어 보여 줘요."
+    },
+    {
+     "text": "아이가 따라 하면 나란히 움직여요."
+    },
+    {
+     "text": "느릿느릿 코끼리, 살금살금 고양이로 바꿔 봐요."
+    },
+    {
+     "text": "30개월 무렵부터 엉덩이를 들고 곰처럼 걸어 봐요.",
+     "optional": true
+    }
+   ],
+   "benefits": [
+    {
+     "area": "gross",
+     "text": "몸을 낮추고 여러 모양으로 움직여요."
+    },
+    {
+     "area": "creative",
+     "text": "동물 소리와 몸짓을 흉내 내요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "미끄럽지 않은 바닥에서 하고, 가구 모서리 가까이에서는 하지 않아요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "alaska-0-3",
+    "wirral-asq",
+    "nhs-safety"
+   ],
+   "icon": "move",
+   "image": "play_animal-walk",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "알래스카주(12개월~): 12~18개월: 동물 소리와 걷는 모습 흉내 / 위럴 NHS(24개월~): 24~30개월: 동물 흉내, 30~36개월: 곰·코끼리 걸음 / NHS 안전(안전): 걷기 시작한 아이는 자주 넘어짐 · BABYS 응용: 걷기에 익숙해지도록 15개월부터로 늦춤. 19~23개월은 BABYS 범위",
+   "reviewReason": ""
+  },
+  {
+   "id": "feeling-doll",
+   "kind": "play",
+   "title": "인형 기분 알아주기",
+   "minMonths": 24,
+   "maxMonths": 37,
+   "areas": [
+    "emotional",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "toy",
+   "minutes": 10,
+   "materials": [
+    "인형 두 개"
+   ],
+   "steps": [
+    {
+     "text": "인형 하나가 “블록이 무너져서 속상해” 하고 말해요."
+    },
+    {
+     "text": "다른 인형이 곁에 가서 토닥여 줘요."
+    },
+    {
+     "text": "“인형은 지금 어떤 마음일까?” 하고 물어요."
+    },
+    {
+     "text": "아이가 하는 말이나 몸짓을 그대로 받아 말해 줘요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "emotional",
+     "text": "인형의 기분을 함께 이야기해요."
+    },
+    {
+     "area": "language",
+     "text": "‘속상해’, ‘신나’ 같은 말을 들어요."
+    }
+   ],
+   "cautions": [
+    "아이에게 답을 맞히게 하거나 고쳐 말하게 하지 않아요.",
+    "떨어질 수 있는 단추나 눈알 장식이 있는 인형은 쓰지 않아요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [
+    "doll"
+   ],
+   "sources": [
+    "harvard-18-36",
+    "alaska-0-3"
+   ],
+   "icon": "pretend",
+   "image": "play_feeling-doll",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "알래스카주(24개월~): 24~30개월: 인형끼리 속상한 일을 이야기하고 달래 주는 인형극 / 하버드 18~36개월(18개월~): 18~36개월: 아이의 감정에 이름 붙여 말해 주기 · BABYS 응용: 31개월 이후는 비슷한 활동을 근거로 함",
+   "reviewReason": ""
+  },
+  {
+   "id": "body-trace",
+   "kind": "play",
+   "title": "몸 따라 그리기",
+   "minMonths": 30,
+   "maxMonths": 37,
+   "areas": [
+    "creative",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "toy",
+   "minutes": 15,
+   "materials": [
+    "아이가 누울 만큼 큰 종이",
+    "굵은 크레용",
+    "종이테이프(보호자용)"
+   ],
+   "steps": [
+    {
+     "text": "큰 종이를 바닥에 붙이고 아이가 위에 누워요."
+    },
+    {
+     "text": "보호자가 크레용으로 몸을 따라 천천히 그려요."
+    },
+    {
+     "text": "일어나서 “여기는 팔이네” 하고 함께 짚어요."
+    },
+    {
+     "text": "아이가 마음대로 색칠해요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "creative",
+     "text": "내 몸 모양을 색칠해 봐요."
+    },
+    {
+     "area": "language",
+     "text": "머리, 팔, 다리 이름을 말해 봐요."
+    }
+   ],
+   "cautions": [
+    "보호자가 곁에서 지켜보는 가운데 해요.",
+    "얼굴과 목 가까이는 넉넉히 띄워 그려요.",
+    "크레용을 입에 넣지 않는지 살펴요.",
+    "떼어 낸 테이프는 바로 버려요.",
+    "아이가 싫어하거나 고개를 돌리면 멈추고, 억지로 하지 않아요."
+   ],
+   "related": [
+    "crayon"
+   ],
+   "sources": [
+    "wirral-asq",
+    "nhs-play"
+   ],
+   "icon": "art",
+   "image": "play_body-trace",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "위럴 NHS(30개월~): 30~36개월: 큰 종이에 누운 아이 몸을 따라 그리고 색칠하기 / NHS 놀이(안전): 제품의 사용 연령 표시 확인하기",
+   "reviewReason": ""
+  },
+  {
+   "id": "finger-story",
+   "kind": "play",
+   "title": "손가락 이야기",
+   "minMonths": 30,
+   "maxMonths": 37,
+   "areas": [
+    "emotional",
+    "language"
+   ],
+   "place": "indoor",
+   "prep": "none",
+   "minutes": 5,
+   "materials": [],
+   "steps": [
+    {
+     "text": "아이 손을 편안하게 잡고 “손가락 이야기 시작!” 하고 말해요."
+    },
+    {
+     "text": "새끼손가락을 살살 쥐고 “오늘 놀이터에 갔지” 하고 말해요."
+    },
+    {
+     "text": "손가락을 하나씩 옮기며 “미끄럼틀도 탔네” 하고 이어 가요."
+    },
+    {
+     "text": "엄지에서 이야기를 마치고 손을 포근히 감싸 줘요."
+    }
+   ],
+   "benefits": [
+    {
+     "area": "emotional",
+     "text": "오늘 있었던 일을 떠올리며 손을 맞잡아요."
+    },
+    {
+     "area": "language",
+     "text": "차례로 이어지는 이야기를 들어요."
+    }
+   ],
+   "cautions": [
+    "손가락을 세게 누르거나 당기지 않고, 아이가 손을 빼면 멈춰요.",
+    "속상한 일을 캐묻지 않고, 아이가 하는 말은 고치지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "alaska-0-3"
+   ],
+   "icon": "book",
+   "image": "play_finger-story",
+   "review": "approved",
+   "ageBasis": "근거 있음",
+   "ageBasisNote": "알래스카주(30개월~): 30~36개월: 새끼손가락부터 하나씩 만지며 아이의 하루로 이야기 만들기",
+   "reviewReason": ""
+  },
+  {
    "id": "rattle",
    "kind": "toy",
    "title": "딸랑이",
@@ -4150,7 +5480,7 @@
    "id": "picture-book",
    "kind": "toy",
    "title": "그림책",
-   "minMonths": 4,
+   "minMonths": 1,
    "maxMonths": 37,
    "areas": [
     "language",
@@ -4191,7 +5521,7 @@
    "id": "instrument",
    "kind": "toy",
    "title": "악기 장난감",
-   "minMonths": 12,
+   "minMonths": 8,
    "maxMonths": 37,
    "areas": [
     "sensory",
@@ -4252,6 +5582,14 @@
     {
      "text": "마주 앉아 굴려 주고받아요.",
      "play": "ball-roll"
+    },
+    {
+     "text": "컵을 세워 두고 굴려 쓰러뜨려요.",
+     "play": "bowling"
+    },
+    {
+     "text": "바구니에 던져 넣어요.",
+     "play": "target-toss"
     }
    ],
    "cautions": [
@@ -4259,7 +5597,9 @@
    ],
    "related": [
     "kick-play",
-    "ball-roll"
+    "ball-roll",
+    "bowling",
+    "target-toss"
    ],
    "sources": [
     "aap-toddler-active",
@@ -4277,7 +5617,7 @@
    "id": "doll",
    "kind": "toy",
    "title": "역할놀이 인형",
-   "minMonths": 18,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "social",
@@ -4292,6 +5632,10 @@
     {
      "text": "가게 놀이에서 손님 인형으로 써요.",
      "play": "market-play"
+    },
+    {
+     "text": "인형끼리 기분을 이야기해요.",
+     "play": "feeling-doll"
     }
    ],
    "cautions": [
@@ -4300,7 +5644,8 @@
    ],
    "related": [
     "doll-feed",
-    "market-play"
+    "market-play",
+    "feeling-doll"
    ],
    "sources": [
     "aap-safe-toys",
@@ -4362,7 +5707,7 @@
    "id": "crayon",
    "kind": "toy",
    "title": "굵은 크레용",
-   "minMonths": 15,
+   "minMonths": 12,
    "maxMonths": 37,
    "areas": [
     "fine",
@@ -4378,6 +5723,10 @@
      "text": "선이나 동그라미를 따라 그려요.",
      "play": "scribble",
      "fromMonths": 30
+    },
+    {
+     "text": "몸을 따라 그린 그림을 색칠해요.",
+     "play": "body-trace"
     }
    ],
    "cautions": [
@@ -4386,7 +5735,8 @@
     "제품에 표시된 사용 연령을 먼저 확인해요."
    ],
    "related": [
-    "scribble"
+    "scribble",
+    "body-trace"
    ],
    "sources": [
     "aap-safe-toys",
@@ -4457,6 +5807,14 @@
     {
      "text": "물을 담고 비워 봐요.",
      "play": "water-cup"
+    },
+    {
+     "text": "큰 컵 밑에 장난감을 숨기고 찾아요.",
+     "play": "cup-find"
+    },
+    {
+     "text": "컵을 세워 두고 공을 굴려 쓰러뜨려요.",
+     "play": "bowling"
     }
    ],
    "cautions": [
@@ -4465,7 +5823,9 @@
    ],
    "related": [
     "in-out",
-    "water-cup"
+    "water-cup",
+    "cup-find",
+    "bowling"
    ],
    "sources": [
     "aap-safe-toys",
@@ -4550,6 +5910,49 @@
    "review": "approved",
    "ageBasis": "관련 놀이",
    "ageBasisNote": "관련 놀이가 맞는 월령에만 보인다(사이 빈 월령은 채우지 않음). 제품 사용 연령·안전 기준은 따로 확인",
+   "reviewReason": ""
+  },
+  {
+   "id": "tunnel-toy",
+   "kind": "toy",
+   "title": "놀이 터널",
+   "minMonths": 18,
+   "maxMonths": 37,
+   "areas": [
+    "gross",
+    "cognitive"
+   ],
+   "summary": "건너편에 있는 보호자에게 기어서 가요.",
+   "steps": [
+    {
+     "text": "평평한 바닥에 펴고, 양끝이 트여 있는지 봐요."
+    },
+    {
+     "text": "보호자가 건너편에서 얼굴을 보이며 아이를 불러요."
+    },
+    {
+     "text": "아이가 원할 때만 지나가고, 나오면 반겨 줘요."
+    }
+   ],
+   "cautions": [
+    "양끝이 트인 짧은 터널만 써요.",
+    "보호자가 건너편에서 끝까지 지켜봐요.",
+    "천이 찢어지거나 철사가 나온 것은 쓰지 않아요.",
+    "미끄럼틀 같은 기구가 이어진 놀이세트는 쓰지 않아요.",
+    "난로나 전열기 가까이에 두지 않아요."
+   ],
+   "related": [],
+   "sources": [
+    "cpsc-age",
+    "kr-toy-standard",
+    "aap-safe-toys",
+    "kr-easylaw-toy"
+   ],
+   "icon": "move",
+   "image": "toy_tunnel-toy",
+   "review": "approved",
+   "ageBasis": "직접 지정",
+   "ageBasisNote": "표시 연령을 확인한 국내 제품에 맞춰 월령을 직접 적었다. 비슷한 놀이가 더 일찍 시작해도 이 월령부터만 보인다",
    "reviewReason": ""
   }
  ]
