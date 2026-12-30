@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  stripHtml, extractUrl, pickLatLng, fillDistrict, dedupe, applyOverrides,
+  stripHtml, extractUrl, cleanUrl, pickLatLng, fillDistrict, dedupe, applyOverrides,
   tourEventCandidate, tourPlaceCandidate, seoulEventItem, tourItem, slimItem, sameItems, guardCount, tourCategory, dropListedElsewhere,
 } from "./outing-lib.mjs";
 
@@ -21,6 +21,27 @@ test("extractUrl: href 또는 본문의 http(s) 주소만 꺼낸다", () => {
   assert.equal(extractUrl('<a href="javascript:alert(1)">x</a>'), null);
   assert.equal(extractUrl("example.com"), null);
   assert.equal(extractUrl(""), null);
+});
+
+test("cleanUrl: 주소 뒤에 붙은 설명 글자와 둘째 주소를 떼고, 한글 도메인·경로는 그대로 둔다", () => {
+  for (const [from, to] of [
+    ["https://ngcm.ggcf.kr공식", "https://ngcm.ggcf.kr"],
+    ["https://www.yeongju.go.kr국립공원공단", "https://www.yeongju.go.kr"],
+    ["https://child.nmcik.or.kr/공식", "https://child.nmcik.or.kr/"],
+    ["http://www.jejumg.com/index.html공식", "http://www.jejumg.com/index.html"],
+    ["https://cafe.naver.com/100wonderland인스타그램", "https://cafe.naver.com/100wonderland"],
+    ["https://reservation.knps.or.kr인스타그램https://www.instagram.com/a/네이버블로그https://blog.naver.com/a", "https://reservation.knps.or.kr"],
+    ["https://www.jangtaesan.or.kr:454/index.asphttps://www.foresttrip.go.kr/main.do?hmpgId=1", "https://www.jangtaesan.or.kr:454/index.asp"],
+    ["https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID02030129노원구청", "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID02030129"],
+    ["http:///www.sunchang.go.kr/tour/", "http://www.sunchang.go.kr/tour/"],
+    ["http://www.덕우리체험마을.com", "http://www.덕우리체험마을.com"],
+    ["https://별새꽃돌과학관.kr/", "https://별새꽃돌과학관.kr/"],
+    ["https://example.com/체험/안내", "https://example.com/체험/안내"],
+    ["https://example.com/go?url=https://a.kr/b", "https://example.com/go?url=https://a.kr/b"],
+  ]) { assert.equal(cleanUrl(from), to); assert.equal(cleanUrl(to), to); }
+  assert.equal(cleanUrl(null), null);
+  // 고치기 전에 캐시에 저장된 상세 값도 내보낼 때 정리된다
+  assert.equal(tourItem({ raw: { contentid: "1" }, kind: "place", region: "경기" }, { homepage: "https://ngcm.ggcf.kr공식" }).officialUrl, "https://ngcm.ggcf.kr");
 });
 
 test("pickLatLng: 값의 범위로 위도·경도를 가리고 이상하면 null", () => {
