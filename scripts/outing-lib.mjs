@@ -47,7 +47,21 @@ export function extractUrl(v) {
   const m = s.match(/href=["']([^"']+)["']/i) || s.match(/https?:\/\/[^\s"'<>]+/i);
   if (!m) return null;
   const url = (m[1] || m[0]).trim();
-  return /^https?:\/\//i.test(url) ? url : null;
+  return /^https?:\/\//i.test(url) ? cleanUrl(url) : null;
+}
+
+/**
+ * 출처가 주소 뒤에 띄어쓰기 없이 붙여 둔 설명("…or.kr공식")과 둘째 주소를 떼어 낸다.
+ * 한글 도메인(덕우리체험마을.com)과 한글 경로는 그대로 둔다.
+ */
+export function cleanUrl(url) {
+  if (!url) return null;
+  return url
+    .replace(/^(https?:)\/{2,}/i, "$1//")
+    .replace(/^(https?:\/\/[^/?#]*\.[a-z]{2,})[가-힣].*$/i, "$1")
+    .replace(/^([^?#]+?)https?:\/\/.*$/i, "$1")
+    // ponytail: 경로 뒤는 지금까지 나온 낱말만 뗀다. 새 낱말이 보이면 여기에 더한다
+    .replace(/(?:공식|네이버(?:블로그)?|인스타그램|페이스북|웰촌|노원구청)$/, "");
 }
 
 export const dashed = (s) => (s && /^\d{8}$/.test(s) ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : null);
@@ -132,7 +146,7 @@ export function tourItem({ raw, kind, region, start, end }, detail) {
     address: stripHtml(`${raw.addr1 || ""} ${raw.addr2 || ""}`),
     lat, lng,
     ...(kind === "event" ? { startDate: start, endDate: end } : {}),
-    officialUrl: detail.homepage || null,
+    officialUrl: cleanUrl(detail.homepage),   // 상세 캐시에 남은 옛 값도 정리한다
     tel: tel && !tel.replace(/\D/g, "").startsWith("01") ? tel : null,
     source: "tour",
     summary: detail.overview || "",
